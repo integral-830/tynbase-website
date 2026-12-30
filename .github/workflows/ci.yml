@@ -4,12 +4,16 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "30 3 * * *"
 
 permissions:
   contents: read
 
 jobs:
   test:
+    outputs:
+      patch: ${{ steps.daily.outputs.patch }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -24,6 +28,12 @@ jobs:
           node-version-file: package.json
           cache: npm
       - run: npm ci
+      - name: Prepare one journal post
+        id: daily
+        if: github.event_name == 'schedule' && vars.DEPLOY_SITE == 'yes'
+        run: |
+          node deploy/queue.mjs
+          echo "patch=$(git diff -- content/journal | base64 -w0)" >> "$GITHUB_OUTPUT"
       - run: npm test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -31,10 +41,32 @@ jobs:
           path: dist
           if-no-files-found: error
 
-  # Puts the tested pages into the public repository that serves them. Off until DEPLOY_SITE is "yes".
-  deploy:
+  record:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_SITE == 'yes'
+    if: github.event_name == 'schedule' && needs.test.outputs.patch != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: commit
+        env:
+          PATCH: ${{ needs.test.outputs.patch }}
+        run: |
+          printf '%s' "$PATCH" | base64 -d | git apply --index --include='content/journal/*'
+          git -c user.name="$(git log -1 --format=%an)" -c user.email="$(git log -1 --format=%ae)" commit -m "Publish the next journal post"
+          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: [test, record]
+    if: >-
+      !cancelled() && needs.test.result == 'success' && github.ref == 'refs/heads/main' &&
+      vars.DEPLOY_SITE == 'yes' && (github.event_name == 'push' || needs.record.result == 'success')
+    env:
+      REVISION: ${{ needs.record.outputs.revision || github.sha }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -46,6 +78,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: main
+      - name: Refuse a superseded build
+        run: test "$(git rev-parse HEAD)" = "$REVISION"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site
@@ -64,5 +99,5 @@ jobs:
         run: |
           git add -A
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name="$(git -C .. log -1 --format=%an)" -c user.email="$(git -C .. log -1 --format=%ae)" commit -m "Publish the site from ${GITHUB_SHA}"
+          git -c user.name="$(git -C .. log -1 --format=%an)" -c user.email="$(git -C .. log -1 --format=%ae)" commit -m "Publish the site from ${REVISION}"
           git push

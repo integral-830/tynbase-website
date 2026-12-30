@@ -35,7 +35,7 @@ npm run serve        # shows dist/ at http://localhost:8000/tynbase/
 
 ## Add a journal post
 
-Put a Markdown file in `content/journal/` and run `npm run write` to see it. It stays a draft until it says `status: published`. See [the journal guide](docs/journal.md).
+Put a Markdown file in `content/journal/` and run `npm run write` to see it. Use `status: queued` without a date for the next available daily slot. Use `status: draft` for unfinished writing or `status: published` with a date for immediate release. See [the journal guide](docs/journal.md).
 
 ## CI and deployment
 

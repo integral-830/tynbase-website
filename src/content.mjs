@@ -25,14 +25,19 @@ export const parse = (slug, text, file = "") => {
   if (!meta.summary && !meta.description) { const p = bare(body).split(/\n{2,}/).map((x) => x.trim()).find((x) => /^[\p{L}\p{N}"“*_[`]/u.test(x) && !/^(\[\[|\[\^|\*\[|\[toc)/i.test(x)); meta.summary = p ? clean(p).replace(/\s+/g, " ").replace(/^(.{0,180}[^\s])(\s.*)?$/, (_, a, b) => b ? a + "…" : a) : ""; }
   meta.summary ||= meta.description; for (const k of ["title", "summary", "category", "date", "updated", "author", "cover"]) if (meta[k] !== undefined && meta[k] !== null) meta[k] = String(meta[k]).trim();
   meta.tags = [].concat(meta.tags ?? []).flatMap((t) => String(t).split(",")).map((t) => t.trim()).filter(Boolean);
-  if (!["draft", "published"].includes(meta.status)) fail("status must be draft or published");
+  if (!["draft", "queued", "published"].includes(meta.status)) fail("status must be draft, queued or published");
   if (!CATEGORIES.includes(meta.category)) fail(`category must be one of ${CATEGORIES.join(", ")}`);
   if (!meta.title || !meta.summary) fail("a title and a summary are needed. Write them between --- lines, or start with a # heading and a paragraph");
   if (meta.updated && !/^\d{4}-\d\d-\d\d$/.test(meta.updated)) fail("updated needs a date like 2027-01-15");
+  if (meta.status === "queued") {
+    if (meta.date != null) fail("leave the publication date off a queued post");
+    if (meta.order != null && !Number.isSafeInteger(meta.order)) fail("queue order must be an integer");
+    if (!/^status:[ \t]*queued[ \t]*$/m.test(text.split(/\r?\n---/)[0])) fail("use a status: queued line");
+  }
   if (meta.status === "published") {
     if (!/^\d{4}-\d\d-\d\d$/.test(meta.date || "")) fail("a published post needs a date like 2027-01-15");
-    if (/\[\[/.test(bare(body))) fail("a [[note]] is still open. Fill it in or remove it before publishing");
   }
+  if (meta.status !== "draft" && /\[\[/.test(bare(body))) fail("a [[note]] is still open. Fill it in or remove it before publishing");
   return { ...meta, slug, file, body };
 };
 // TYN_JOURNAL points the build at another folder of posts. The tests use it for their sample.

@@ -28,7 +28,7 @@ export const journal = (drafts) => {
     <p class="lead">Decisions, research notes, development logs and benchmarks. A result that went nowhere gets the same space as one that worked.</p></div></div></section>
 <section class="sec wrap feedband" aria-labelledby="feed-h"><h2 class="sr" id="feed-h">Entries</h2>
   ${all.length ? `${used.length > 1 ? `<fieldset class="filters" id="feed-filter" hidden><legend class="sr">Filter by category</legend>${["All", ...used].map((c, i) => `<label><input type="radio" name="feed" id="feed-${i}" value="${i ? slugged(c) : ""}"${i ? "" : " checked"}><span>${esc(c)}</span></label>`).join("")}</fieldset>` : ""}
-  <ol class="feed" id="feed">${all.map((p, i) => `<li data-cat="${slugged(p.category)}"><div class="cover"${vt("cover", p)}>${cover(p.slug, i ? 30 : 48, i ? 15 : 26)}</div><div class="fbody"><div class="fmeta">${p.status === "draft" ? '<span class="chip draft">Draft</span>' : ""}${stamp(p)}<span class="muted">${esc(p.category)}</span></div>
+  <ol class="feed" id="feed">${all.map((p, i) => `<li data-cat="${slugged(p.category)}"><div class="cover"${vt("cover", p)}>${cover(p.slug, i ? 30 : 48, i ? 15 : 26)}</div><div class="fbody"><div class="fmeta">${p.status !== "published" ? '<span class="chip draft">Draft</span>' : ""}${stamp(p)}<span class="muted">${esc(p.category)}</span></div>
       <h3${vt("name", p)}><a href="{{root}}blog/${p.slug}/">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p>${tags(p)}</div></li>`).join("\n    ")}</ol>
   <p class="sr" role="status" id="feed-said"></p>`
     : `<div class="empty"><div><h3>The first entries are being written.</h3><p>Until then, the work itself is public.</p></div>
@@ -43,11 +43,11 @@ export const articles = (drafts) => posts(drafts).map((p, i, all) => {
   const t = text(p, all), parts = p.toc === false ? [] : t.toc;
   const near = [all[i + 1], all[i - 1]].filter(Boolean);
   return {
-    slug: p.slug, assets: t.assets, uses: t.uses, title: `${p.title} | Build Journal`, description: p.summary, preview: p.status === "draft",
+    slug: p.slug, assets: t.assets, uses: t.uses, title: `${p.title} | Build Journal`, description: p.summary, preview: p.status !== "published",
     body: `<article class="post"><header class="hero lite"><canvas data-pixels="tree" aria-hidden="true"></canvas><div class="wrap"><div class="say">
     <p class="crumbs"><a href="{{root}}blog/">Build Journal</a><span aria-hidden="true">/</span><span>${esc(p.category)}</span></p>
     <h1${vt("name", p)}>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p>
-    <p class="fmeta">${p.status === "draft" ? '<span class="chip draft">Draft</span>' : ""}${stamp(p)}${p.updated ? `<span class="muted">Updated ${when(p.updated)}</span>` : ""}${p.author ? `<span class="muted">${esc(p.author)}</span>` : ""}<span class="muted">${minutes(t)} min read</span></p>${tags(p)}</div>
+    <p class="fmeta">${p.status !== "published" ? '<span class="chip draft">Draft</span>' : ""}${stamp(p)}${p.updated ? `<span class="muted">Updated ${when(p.updated)}</span>` : ""}${p.author ? `<span class="muted">${esc(p.author)}</span>` : ""}<span class="muted">${minutes(t)} min read</span></p>${tags(p)}</div>
     <div class="banner"${vt("cover", p)}>${cover(p.slug, 96, 16)}</div></div></header>
   <div class="wrap postbody">${parts.length > 1 ? `<nav class="ptoc toc" aria-label="In this entry"><p>In this entry</p>${parts.map((x) => `<a class="d${x.depth}" href="#${x.id}">${x.text}</a>`).join("")}</nav>` : "<div></div>"}<div class="prose">${t.html}</div></div></article>
   ${near.length ? `<section class="wrap others" aria-label="More entries"><h2>More entries</h2><ol class="feed two">${near.map((q) => `<li><div class="cover"${vt("cover", q)}>${cover(q.slug, 48, 12)}</div><div class="fbody"><div class="fmeta">${stamp(q)}<span class="muted">${esc(q.category)}</span></div><h3${vt("name", q)}><a href="{{root}}blog/${q.slug}/">${esc(q.title)}</a></h3></div></li>`).join("")}</ol></section>` : ""}`,

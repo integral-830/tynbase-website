@@ -1,9 +1,10 @@
 # CI and deployment
 
-One workflow, `.github/workflows/ci.yml`, runs on every push to `main` and on every pull request.
+One workflow, `.github/workflows/ci.yml`, runs on pushes to `main`, on pull requests and daily at 03:30 UTC.
 
 - **test** installs with `npm ci`, runs `npm test` and keeps the built `dist/` as the artifact `site`.
-- **deploy** runs only for a push to `main`, after the tests pass, and only when the repository variable `DEPLOY_SITE` is `yes`. It takes the tested artifact, not a new build.
+- On schedule, when `DEPLOY_SITE` is `yes`, the test job prepares [one queued article](journal.md#queue-a-daily-post) before testing. After success, **record** commits the tested change to `main` with the workflow token. This job alone needs permission to write to the source repository. A concurrent change to main prevents its push.
+- **deploy** runs after a successful main push build or scheduled publication when `DEPLOY_SITE` is `yes`. It takes the tested artifact, not a new build.
 
 The site is served from the public repository `integral-830/integral-830.github.io`, which holds only finished pages. `deploy/publish.sh` replaces its `tynbase/` folder, writes `.nojekyll`, the 404 page and a start page that forwards to `/tynbase/`, and keeps everything else. A commit is made only when something changed.
 

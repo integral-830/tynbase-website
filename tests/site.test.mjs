@@ -11,10 +11,11 @@ const pages = (d) => readdirSync(join(root, d), { recursive: true }).filter((f) 
 test("the public site holds no draft or open note", () => {
   const drafts = posts(true).filter((p) => p.status === "draft");
   assert.ok(drafts.length, "the sample has a draft");
+  const hidden = posts(true, REAL).filter(p => p.status !== "published");
   // dist is what gets published. dist-sample is the public build of the sample, so it has drafts to leave out.
   for (const d of ["dist", "dist-sample"]) {
     for (const [f, h] of pages(d)) assert.doesNotMatch(h.replace(/<(script|style|code)[\s\S]*?<\/\1>/g, ""), /class="todo"|chip draft|\[\[[A-Za-z]|prototype/i, `${d}/${f}`);
-    for (const p of drafts) {
+    for (const p of d === "dist" ? [...drafts, ...hidden] : drafts) {
       assert.ok(!existsSync(join(root, d, "blog", p.slug)), p.slug);
       for (const f of readdirSync(join(root, d), { recursive: true }).filter((f) => /\.(html|xml|json)$/.test(f))) assert.ok(!readFileSync(join(root, d, f), "utf8").includes(p.slug), `${d}/${f} names the draft ${p.slug}`);
     }
