@@ -1,4 +1,4 @@
-import { esc, head } from "../site.mjs";
+import { esc, head, ico, I } from "../site.mjs";
 import { GLYPHS } from "./arts.mjs";
 import { posts, text, when, CATEGORIES } from "../content.mjs";
 const slugged = (c) => c.toLowerCase().replace(/ /g, "-");
@@ -44,12 +44,29 @@ export const articles = (drafts) => posts(drafts).map((p, i, all) => {
   const near = [all[i + 1], all[i - 1]].filter(Boolean);
   return {
     slug: p.slug, assets: t.assets, uses: t.uses, title: `${p.title} | Build Journal`, description: p.summary, preview: p.status !== "published",
-    body: `<article class="post"><header class="hero lite"><canvas data-pixels="tree" aria-hidden="true"></canvas><div class="wrap"><div class="say">
-    <p class="crumbs"><a href="{{root}}blog/">Build Journal</a><span aria-hidden="true">/</span><span>${esc(p.category)}</span></p>
-    <h1${vt("name", p)}>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p>
-    <p class="fmeta">${p.status !== "published" ? '<span class="chip draft">Draft</span>' : ""}${stamp(p)}${p.updated ? `<span class="muted">Updated ${when(p.updated)}</span>` : ""}${p.author ? `<span class="muted">${esc(p.author)}</span>` : ""}<span class="muted">${minutes(t)} min read</span></p>${tags(p)}</div>
-    <div class="banner"${vt("cover", p)}>${cover(p.slug, 96, 16)}</div></div></header>
-  <div class="wrap postbody">${parts.length > 1 ? `<nav class="ptoc toc" aria-label="In this entry"><p>In this entry</p>${parts.map((x) => `<a class="d${x.depth}" href="#${x.id}">${x.text}</a>`).join("")}</nav>` : "<div></div>"}<div class="prose">${t.html}</div></div></article>
+    body: `<article class="wrap post">
+    <header class="post-title">
+      <p class="crumbs"><a href="{{root}}blog/">${ico("M17 10H3m6-6-6 6 6 6")}Build Journal</a><span aria-hidden="true">/</span>${esc(p.category)}</p>
+      <h1${vt("name", p)}>${esc(p.title)}</h1>
+      <p class="lead">${esc(p.summary)}</p>
+      <div class="fmeta">
+        ${p.status !== "published" ? '<span class="chip draft">Draft</span>' : ""}
+        ${p.author ? `<span>${esc(p.author)}</span>` : ""}
+        ${stamp(p)}
+        ${p.updated ? `<span>Updated ${when(p.updated)}</span>` : ""}
+        <span class="read-time">${ico("M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M10 5v5l3 2")}${minutes(t)} min read</span>
+        ${tags(p)}
+      </div>
+      <div class="banner"${vt("cover", p)}>${cover(p.slug, 52, 26)}</div>
+    </header>
+    ${parts.length > 1 ? `<nav class="ptoc" aria-label="On this page">
+      <details>
+        <summary>${ico(I.list)}On this page</summary>
+        ${parts.map((x) => `<a class="d${x.depth}" href="#${x.id}">${x.text}</a>`).join("")}
+      </details>
+    </nav>` : ""}
+    <div class="prose">${t.html}</div>
+  </article>
   ${near.length ? `<section class="wrap others" aria-label="More entries"><h2>More entries</h2><ol class="feed two">${near.map((q) => `<li><div class="cover"${vt("cover", q)}>${cover(q.slug, 48, 12)}</div><div class="fbody"><div class="fmeta">${stamp(q)}<span class="muted">${esc(q.category)}</span></div><h3${vt("name", q)}><a href="{{root}}blog/${q.slug}/">${esc(q.title)}</a></h3></div></li>`).join("")}</ol></section>` : ""}`,
   };
 });

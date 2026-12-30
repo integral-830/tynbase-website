@@ -66,13 +66,24 @@ import { $, calm, spring } from "./env.js";
   // --- journal: mark the part being read ---
   const toc = [...document.querySelectorAll(".ptoc a")];
   if (toc.length) {
-    const seen = new Map(), secs = toc.map((l) => $(l.hash.slice(1)));
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) seen.set(e.target, e.isIntersecting);
-      const now = secs.findLastIndex((x) => seen.get(x)); if (now < 0) return;
-      toc.forEach((l, i) => i === now ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
-    }, { rootMargin: "0px 0px -60% 0px" });
-    secs.forEach((x) => io.observe(x));
+    const contents = toc[0].closest("details");
+    const narrow = matchMedia("(max-width: 1000px)");
+    const fitContents = () => { contents.open = !narrow.matches; };
+    narrow.addEventListener("change", fitContents);
+    fitContents();
+
+    const sections = toc.map((link) => $(link.hash.slice(1)));
+    let current;
+    const markSection = () => {
+      const index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= Math.max(120, innerHeight * 0.25));
+      if (current === toc[index]) return;
+      current?.removeAttribute("aria-current");
+      current = toc[index];
+      current?.setAttribute("aria-current", "location");
+    };
+    addEventListener("scroll", markSection, { passive: true });
+    addEventListener("resize", markSection);
+    markSection();
   }
 
   // --- evidence library: search and filters ---
