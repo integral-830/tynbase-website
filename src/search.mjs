@@ -1,0 +1,17 @@
+// Everything the search box can find: [group, title, detail, address].
+import { data, posts } from "./content.mjs";
+import { records } from "./sections/research.mjs";
+export const index = (drafts) => [
+  ["Pages", "Home", "Example report and overview", ""], ["Pages", "Guide", "Should you use it?", "guide/"], ["Pages", "Features", "Seven steps and their status", "features/"], ["Pages", "Architecture", "Seeds, branches, capture and verdicts", "architecture/"],
+  ["Pages", "Results", "Test results and evidence", "research/"], ["Pages", "Build Journal", "How it is being built", "blog/"], ["Pages", "Funding", "What the open checks need", "funding/"],
+  ["Sections", "Example report", "Replay the known cases", "#example-report"], ["Sections", "Branch timeline", "Seed, branch, commit, verdict", "#timeline"], ["Sections", "System overview", "One trial, from start to verdict", "#system"],
+  ["Sections", "When something breaks", "Gaps, open sessions and other writers", "#failures"], ["Sections", "Test results", "What was tested so far", "#results"], ["Sections", "Status", "What works today", "#known-cases"], ["Sections", "Limits", "What isn’t shown yet", "#limits"],
+  ["Sections", "One trial, start to finish", "The architecture, drawn in nine steps", "architecture/#one-trial"], ["Sections", "How a seed is built", "Nine steps, and when a branch is ready", "architecture/#storage"], ["Sections", "The reducer", "How the log becomes facts", "architecture/#fold"], ["Sections", "What the agent can reach", "Rights inside a branch", "architecture/#security"], ["Sections", "The code", "The parts and what uses what", "architecture/#code"], ["Sections", "Verdict rules", "PASS, FAIL and UNKNOWN", "architecture/#correctness"], ["Sections", "Exit codes and commands", "How to read a result", "architecture/#reports"], ["Sections", "Hosts", "The machines of a measured run", "architecture/#hosts"], ["Sections", "Noise and speed limits", "Why there is no speed claim yet", "architecture/#tradeoffs"], ["Sections", "Four capture methods", "The log and three trigger ledgers on ZFS", "research/#methods"], ["Sections", "The burst every 5.12 s", "Two equal servers, in real time", "research/#noise"], ["Sections", "What a branch is made of", "Blocks of a seed and its clones", "#art-blocks"], ["Sections", "One measured run", "Two machines and the kept records", "funding/#art-rig"],
+  ...[["When to use it, and when not", "fit", "Five short questions"], ["What it works with", "compatibility", "PostgreSQL 18.7, ZFS, dblink, pg_cron, unlogged tables, limits"], ["What it protects, and what it trusts", "safety", "Control role, signing key, host, evidence"], ["Try it yourself", "try", "Commands for the twenty known cases"], ["Repeat the timing", "timing", "Machines, settings and load"]].map(([a, b, c]) => ["Sections", a, c, `guide/#${b}`]),
+  ["Sections", "Contact the founder", "Email", "funding/#contact"],
+  ...data("features").groups.map((g) => ["Features", g.title, g.lead, `features/#${g.id}`]),
+  ...Object.entries(data("steps").steps).map(([id, s]) => ["Steps", `${id} ${s.title}`, s.status, `features/#${id.toLowerCase()}`]),
+  ...Object.entries(data("cases")).map(([id, c]) => ["Known cases", `${id} ${c.title}`, c.runs[0].verdict, `#example-report?${id}`]),
+  ...records().map((e) => ["Evidence", `${e.id} ${e.claim}`, e.kind, `research/#${e.id.toLowerCase()}`]),
+  ...posts(drafts).map((p) => ["Build Journal", p.title, p.category, `blog/${p.slug}/`]),
+];

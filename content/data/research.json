@@ -1,0 +1,222 @@
+{
+ "source": "docs/results.md, docs/results/2026-12-30-zfs.json, docs/testing.md, docs/host.md, docs/seed.md and sql/controls/README.md of the main repository, 30 December 2026.",
+ "counts": [
+  {
+   "n": 97,
+   "of": 97,
+   "label": "checks match on ZFS",
+   "more": "No check of S002 to S006 is wrong or open; 22 are not counted."
+  },
+  {
+   "n": 15,
+   "of": 15,
+   "label": "cases right with each capture method",
+   "more": "The log and three trigger ledgers each reach the planned verdict."
+  },
+  {
+   "n": 20,
+   "of": 20,
+   "label": "known cases on unchanged PostgreSQL",
+   "more": "Each expected answer was written before its script first ran."
+  },
+  {
+   "n": 100000,
+   "of": 100000,
+   "label": "random histories without a difference",
+   "more": "Our result agreed with a model of the full table every time."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E01",
+   "claim": "All twenty known cases match their expected records.",
+   "kind": "TynBase test result",
+   "topic": "Correctness",
+   "source": "Results, 29 December 2026",
+   "path": "docs/results.md#correctness-on-postgresql-alone",
+   "supports": "The cases and the independent checker agree on unchanged PostgreSQL 18.7.",
+   "limits": "It tests the cases and the checker, not our own capture."
+  },
+  {
+   "id": "E02",
+   "claim": "Our capture and reducer decide 15 of 15 cases correctly.",
+   "kind": "TynBase test result",
+   "topic": "Correctness",
+   "source": "Results, 29 and 30 December 2026",
+   "path": "docs/results.md#correctness-on-zfs-s002-to-s006",
+   "supports": "On PostgreSQL 18.7 alone and on ZFS, the log gives the right final changes and touched keys. A case with a large value is right too.",
+   "limits": "K15 to K18 and K20 need parts that later steps build. They aren’t counted as passed."
+  },
+  {
+   "id": "E03",
+   "claim": "The log, the append ledger and the key ledger give the same facts in 16 of 16 cases.",
+   "kind": "TynBase test result",
+   "topic": "Write capture",
+   "source": "Results, 29 December 2026",
+   "path": "docs/results.md#correctness-on-postgresql-alone",
+   "supports": "Independent ways of recording writes agree with each other.",
+   "limits": "It compares facts, not cost. The timed comparison of S006 hasn’t run."
+  },
+  {
+   "id": "E04",
+   "claim": "100,000 random histories show no difference from a full-table model.",
+   "kind": "TynBase test result",
+   "topic": "Correctness",
+   "source": "Results, 29 December 2026",
+   "path": "docs/results.md#correctness-on-postgresql-alone",
+   "supports": "The reducer holds beyond the hand-written cases. With one safety check removed it fails, as it must.",
+   "limits": "Generated histories, not a customer’s workload."
+  },
+  {
+   "id": "E05",
+   "claim": "PostgreSQL’s own regression suite passes: 235 scheduled tests.",
+   "kind": "TynBase test result",
+   "topic": "Storage",
+   "source": "Results, 29 December 2026",
+   "path": "docs/results.md#correctness-on-postgresql-alone",
+   "supports": "The database under test behaves like stock PostgreSQL.",
+   "limits": "The number of tests comes from the run without ZFS. The suite also passes on the ZFS host."
+  },
+  {
+   "id": "E06",
+   "claim": "The checker caught all ten wrong rows that were put in on purpose.",
+   "kind": "TynBase test result",
+   "topic": "Correctness",
+   "source": "Results, 29 December 2026",
+   "path": "docs/results.md#correctness-on-postgresql-alone",
+   "supports": "A wrong final row doesn’t pass unnoticed.",
+   "limits": "It tests the checker with one kind of fault."
+  },
+  {
+   "id": "E07",
+   "claim": "The log stays under its size limit at every row width tested.",
+   "kind": "TynBase test result",
+   "topic": "Write capture",
+   "source": "Results, log size per updated row",
+   "path": "docs/results.md#log-size-per-updated-row",
+   "supports": "With the full old row in the log, an update takes 104 to 2,075 bytes on average for rows of 16 to 1,000 bytes.",
+   "limits": "For updates that stay on their page. It measures size, not time or CPU."
+  },
+  {
+   "id": "E08",
+   "claim": "A branch starts in 548 ms at p95, over 200 starts.",
+   "kind": "First figure",
+   "topic": "Storage",
+   "source": "Results, first ZFS figures",
+   "path": "docs/results.md#first-zfs-figures",
+   "supports": "It’s well below the 1,500 ms limit, measured to the first checked write. The interval is 545 to 565 ms.",
+   "limits": "Recorded as inconclusive, because the comparison with a baseline is missing. It comes from an earlier revision, on a host with 4 vCPU, 32 GiB and local NVMe."
+  },
+  {
+   "id": "E09",
+   "claim": "Preparing a seed took at most 1.36 s in five builds.",
+   "kind": "First figure",
+   "topic": "Storage",
+   "source": "Results, first ZFS figures",
+   "path": "docs/results.md#first-zfs-figures",
+   "supports": "It’s below the 60 s limit. The seed’s checksum was also unchanged after 100 branch cycles.",
+   "limits": "Recorded as inconclusive, for the same reason as the branch starts."
+  },
+  {
+   "id": "E10",
+   "claim": "Two equal servers still differ too much to compare speed.",
+   "kind": "Open question",
+   "topic": "Measurement",
+   "source": "Results, noise",
+   "path": "docs/results.md#noise-not-solved",
+   "supports": "No speed claim is made. The uncertainty is ±74% for the slowest 1% of commits, where the limit is ±3%.",
+   "limits": "Slow commits came every 5.12 s, the same period as the ZFS flush. That’s a match in time, not a proven cause."
+  },
+  {
+   "id": "E11",
+   "claim": "The harness found a 10% delay in 6 of 7 full runs.",
+   "kind": "Open question",
+   "topic": "Measurement",
+   "source": "Results, noise",
+   "path": "docs/results.md#noise-not-solved",
+   "supports": "The harness can notice a slowdown of that size.",
+   "limits": "The seventh run was inconclusive, and the plan asks for ten. The check is open."
+  },
+  {
+   "id": "E12",
+   "claim": "A BEFORE trigger also fires for an insert that is then skipped on a conflict.",
+   "kind": "Design record",
+   "topic": "Write capture",
+   "source": "Test format, audit",
+   "path": "docs/testing.md#audit",
+   "supports": "The audit has to record writes after they happen.",
+   "limits": "Stated in the documentation. Case K09 tests it."
+  },
+  {
+   "id": "E13",
+   "claim": "A sequence keeps the numbers of aborted writes.",
+   "kind": "Design record",
+   "topic": "Write capture",
+   "source": "Test format, audit",
+   "path": "docs/testing.md#audit",
+   "supports": "Gaps in a sequence can’t prove that evidence is missing.",
+   "limits": "Stated in the documentation. Cases K06 and K07 test it."
+  },
+  {
+   "id": "E14",
+   "claim": "In five of the twenty cases the final rows meet the goal and the verdict is still FAIL.",
+   "kind": "Design record",
+   "topic": "Correctness",
+   "source": "Case records",
+   "path": "fixtures/kcases",
+   "tree": true,
+   "supports": "Final rows alone can’t decide whether a change kept to its limits.",
+   "limits": "The cases were written to cover this. They don’t show how often it happens in practice."
+  },
+  {
+   "id": "E15",
+   "claim": "On ZFS, 97 correctness checks match and none is wrong.",
+   "kind": "TynBase test result",
+   "topic": "Correctness",
+   "source": "Results, 30 December 2026",
+   "path": "docs/results.md#correctness-on-zfs-s002-to-s006",
+   "supports": "Every correctness check of S002 to S006 that is due, and can be judged without a speed result, passes in one run of one revision.",
+   "limits": "One virtual machine with 8 vCPU and 16 GB. Not counted: 17 checks about speed, the S006 recheck and its undo, two that weren’t run and one that isn’t due yet. An earlier run that day had one wrong check, caused by the checker. It was corrected and the whole run was repeated."
+  },
+  {
+   "id": "E16",
+   "claim": "All four capture methods give the planned verdict in 15 of 15 cases.",
+   "kind": "TynBase test result",
+   "topic": "Write capture",
+   "source": "Results, the four capture methods",
+   "path": "docs/results.md#the-four-capture-methods",
+   "supports": "The log, the key ledger, the append ledger and the summary ledger lead to the same answer on ZFS.",
+   "limits": "The tool gives no verdict yet: test code applies the same rule to what each method captured. It says nothing about cost."
+  },
+  {
+   "id": "E17",
+   "claim": "The summary ledger refuses a statement that changes one row more than once.",
+   "kind": "TynBase test result",
+   "topic": "Write capture",
+   "source": "Results, the four capture methods",
+   "path": "docs/results.md#the-four-capture-methods",
+   "supports": "The statement gets error 21000 and is rolled back, so the application’s statement fails. The other three methods record the change.",
+   "limits": "Seen in case N21, where a delete sets two ON DELETE SET NULL keys of one row."
+  },
+  {
+   "id": "E18",
+   "claim": "A plain trigger that forbids the write allows K01 and blocks K02 to K05.",
+   "kind": "TynBase test result",
+   "topic": "Write capture",
+   "source": "Results, the four capture methods",
+   "path": "docs/results.md#the-four-capture-methods",
+   "supports": "For these five cases, the simple alternative also keeps the change inside its limits.",
+   "limits": "Tried on K01 to K05 only."
+  },
+  {
+   "id": "E19",
+   "claim": "pg_rowbranch and Chronos DB weren’t compared.",
+   "kind": "Open question",
+   "topic": "Write capture",
+   "source": "Results, the four capture methods",
+   "path": "docs/results.md#the-four-capture-methods",
+   "supports": "Nothing is claimed against either.",
+   "limits": "The source of pg_rowbranch 0.1.2 isn’t verified, and the pinned version of Chronos DB, 0.9.5, couldn’t be verified."
+  }
+ ]
+}

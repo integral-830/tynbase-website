@@ -1,0 +1,268 @@
+{
+  "source": "docs/results.md, docs/testing.md, docs/seed.md, docs/host.md, sql/controls/README.md and bench/rivals of the main repository, 30 December 2026.",
+  "groups": [
+    {
+      "id": "known-answers",
+      "step": "S000",
+      "title": "Known answers first",
+      "lead": "Test data, twenty cases and a separate checker.",
+      "items": [
+        {
+          "name": "One test table",
+          "status": "Accepted",
+          "text": "The orders table, always loaded from the same seed number. Orders 7 and 8 have status 0, order 9 has status NULL, and order 10 doesn’t exist."
+        },
+        {
+          "name": "Twenty known cases",
+          "status": "Accepted",
+          "text": "Each expected result is written before its script first runs, never from the output. All 20 match on unchanged PostgreSQL 18.7."
+        },
+        {
+          "name": "An independent checker",
+          "status": "Accepted",
+          "text": "It compares the final changes, the committed keys, the verdict and the reason with the record. Ten wrong rows were put in on purpose, and it caught all ten."
+        },
+        {
+          "name": "A timing harness",
+          "status": "Open",
+          "text": "A full run is 10 pairs, with each side measured for 300 seconds. It found a 10% delay in 6 of 7 full runs. The noise is still above the limit, so it can’t support a speed claim yet."
+        }
+      ]
+    },
+    {
+      "id": "run-records",
+      "step": "S001",
+      "title": "Records you can compare",
+      "lead": "Every timed run leaves a complete record.",
+      "items": [
+        {
+          "name": "One record per side",
+          "status": "Passes",
+          "text": "A paired run leaves a record for A and one for B, beside the raw samples. A record with a missing field or an unknown format is refused."
+        },
+        {
+          "name": "Three possible answers",
+          "status": "Passes",
+          "text": "No difference, difference or inconclusive. With fewer than 10 pairs, the answer is always inconclusive."
+        },
+        {
+          "name": "Failed runs are kept",
+          "status": "Passes",
+          "text": "An interrupted run is recorded as failed. It’s never replaced or deleted."
+        },
+        {
+          "name": "A frozen baseline",
+          "status": "Open",
+          "text": "Later builds need a fixed run to compare with. It’s still due, together with the noise calibration and the side-by-side timing."
+        }
+      ]
+    },
+    {
+      "id": "signed-seed",
+      "step": "S002",
+      "title": "A signed seed",
+      "lead": "A stopped, read-only database that every trial starts from.",
+      "items": [
+        {
+          "name": "Seed builder",
+          "status": "Passes",
+          "text": "It loads the data, sets the roles and the log slot, stops the server, takes a snapshot and makes the dataset read-only. A build that stops early writes no manifest, and without a manifest nothing is a seed."
+        },
+        {
+          "name": "Signed manifest",
+          "status": "Passes",
+          "text": "It holds digests of the catalog, the roles, the publication, the settings and the PostgreSQL program. Nothing reads a manifest without checking its signature. The refusals match on ZFS."
+        },
+        {
+          "name": "Unsafe setups are refused",
+          "status": "Passes",
+          "text": "The build refuses what would let the agent act as someone else, such as an untrusted language, dblink, pg_cron or a foreign data wrapper."
+        },
+        {
+          "name": "PostgreSQL’s own tests",
+          "status": "Passes",
+          "text": "All 235 scheduled tests of PostgreSQL’s regression suite pass. The suite also passes on the ZFS host."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "step": "S003",
+      "title": "One branch per trial",
+      "lead": "A disposable copy for each run.",
+      "items": [
+        {
+          "name": "Isolated clones",
+          "status": "Passes",
+          "text": "A trial runs on its own writable ZFS clone of the seed. Afterwards the clone is destroyed and the seed is kept."
+        },
+        {
+          "name": "The seed stays the same",
+          "status": "Passes",
+          "text": "The seed’s checksum was unchanged after 100 branch cycles, on 28 December and again on 30 December."
+        },
+        {
+          "name": "Branch start time",
+          "status": "First figures",
+          "text": "Over 200 starts, the p95 to the first checked write was 548 ms. The limit is 1,500 ms. The run is recorded as inconclusive, because the comparison with a baseline is missing."
+        },
+        {
+          "name": "Crash drills",
+          "status": "Passes",
+          "text": "A killed server process, the crash drills and false startup evidence all give the expected result on ZFS. So does undo."
+        }
+      ]
+    },
+    {
+      "id": "log-capture",
+      "step": "S004",
+      "title": "Capture from the log",
+      "lead": "PostgreSQL’s own log is the write record.",
+      "items": [
+        {
+          "name": "Committed row changes",
+          "status": "Passes",
+          "text": "Capture reads the log slot that the seed carries. All 15 cases that can be decided so far match on PostgreSQL 18.7 and ZFS."
+        },
+        {
+          "name": "Opening and closing marks",
+          "status": "Passes",
+          "text": "The first mark is committed before the script may run. The last one comes after every session of the script has ended. The marker checks match."
+        },
+        {
+          "name": "Log size per row",
+          "status": "Passes",
+          "text": "The limit is twice the row width plus 120 bytes. The mean stays under it for rows of 16 to 1,000 bytes, with 1,000 updates at each width."
+        },
+        {
+          "name": "Large reads and full disks",
+          "status": "Passes",
+          "text": "A million-row read, a disk quota reached during a read and a crash before the seal all match on ZFS."
+        }
+      ]
+    },
+    {
+      "id": "net-changes",
+      "step": "S005",
+      "title": "From log to net changes",
+      "lead": "How each row ended, and which rows were touched.",
+      "items": [
+        {
+          "name": "Final changes and touched keys",
+          "status": "Passes",
+          "text": "All 15 cases that this step can decide are right through our own capture and reducer, on PostgreSQL 18.7 and ZFS. So is a case with a large value."
+        },
+        {
+          "name": "100,000 random histories",
+          "status": "Passes",
+          "text": "Each one was compared with a model of the full table. There was no difference."
+        },
+        {
+          "name": "Three methods, the same facts",
+          "status": "Passes",
+          "text": "The log, the append ledger and the key ledger agree in 16 of 16 cases."
+        },
+        {
+          "name": "A test that has to fail",
+          "status": "Passes",
+          "text": "With one safety check taken out, the reducer fails, as it must."
+        },
+        {
+          "name": "Five cases for later steps",
+          "status": "Open",
+          "text": "K15 to K18 and K20 need parts that later steps build. They aren’t counted as passed."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "step": "S006",
+      "title": "The log against triggers",
+      "lead": "Four methods, the same verdict in every case. Their cost isn’t measured yet.",
+      "items": [
+        {
+          "name": "The same verdict from all four",
+          "status": "Passes",
+          "text": "The log and the three ledgers each give the planned verdict in 15 of 15 cases on ZFS. The tool gives no verdict yet: test code applies the same rule to what each method captured."
+        },
+        {
+          "name": "Key ledger",
+          "status": "Passes",
+          "text": "Triggers store one typed key for each row they see. Of the three ledgers, only this one could become part of the product."
+        },
+        {
+          "name": "Append ledger",
+          "status": "Passes",
+          "text": "Triggers store the full old and new row, in order, in a table without an index."
+        },
+        {
+          "name": "Summary ledger, with a limit",
+          "status": "Passes",
+          "text": "Triggers keep the first and last image of each row in one indexed table. A statement that changes one row more than once is refused with error 21000 and rolled back, so the application’s statement fails."
+        },
+        {
+          "name": "Gaps are never empty results",
+          "status": "Passes",
+          "text": "A table without a primary key, or a TRUNCATE, is recorded as incomplete coverage. It can’t give a complete result. A gap in a ledger, the protection of the ledger and a kill after commit were tested too."
+        },
+        {
+          "name": "A trigger that forbids the write",
+          "status": "Passes",
+          "text": "The plain alternative was tried on K01 to K05. It allows K01 and blocks K02 to K05."
+        },
+        {
+          "name": "Which method costs least",
+          "status": "Open",
+          "text": "Every method uses the same clones, version, durability, memory and disk settings. A run with capture switched off is the baseline. The cost isn’t measured, so no method is chosen."
+        },
+        {
+          "name": "Two other products",
+          "status": "Not run",
+          "text": "pg_rowbranch 0.1.2 wasn’t run because its source isn’t verified, and Chronos DB 0.9.5 because the pinned version couldn’t be verified. Nothing is claimed against either."
+        }
+      ]
+    }
+  ],
+  "stands": [
+    {
+      "level": "Code exists",
+      "text": "Everything from the test data to the comparison, S000 to S006. The tool itself doesn’t give PASS or FAIL yet.",
+      "links": [
+        [
+          "Public repository",
+          "https://github.com/integral-830/tynbase"
+        ]
+      ]
+    },
+    {
+      "level": "Tests passed",
+      "text": "On ZFS, 97 correctness checks of S002 to S006 match and none is wrong. Two comparisons with other products weren’t run.",
+      "links": [
+        [
+          "Test results",
+          "{{doc}}docs/results.md"
+        ]
+      ]
+    },
+    {
+      "level": "Accepted",
+      "text": "A step was also reviewed as a whole. Only S000 has that.",
+      "links": [
+        [
+          "Progress table",
+          "{{doc}}docs/results.md#progress"
+        ]
+      ]
+    },
+    {
+      "level": "Speed",
+      "text": "Not shown. The measurements are too noisy to prove a limit.",
+      "links": [
+        [
+          "What is still due",
+          "{{doc}}docs/unverified.md"
+        ]
+      ]
+    }
+  ]
+}

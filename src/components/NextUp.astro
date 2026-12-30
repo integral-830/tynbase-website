@@ -1,0 +1,6 @@
+---
+// The last thing on a page: where a reader goes next.
+import { NEXT } from "../site.mjs";
+const { here, root } = Astro.props, list = NEXT[here];
+---
+{list && <nav class="nextup" aria-label="Read next"><div class="wrap">{list.map(([u, t, d]) => <a href={(u[0] === "#" && !root ? "" : root || "./") + u}><span class="mono">Next</span><strong>{t}</strong><span>{d}</span><i aria-hidden="true">→</i></a>)}</div></nav>}

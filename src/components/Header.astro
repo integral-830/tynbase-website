@@ -1,0 +1,29 @@
+---
+// The status bar, the three menus, search and the phone menu.
+import { CAT, GH, I, LOGO, MENUS, ico } from "../site.mjs";
+const { here, root } = Astro.props, home = root || "./", up = here === "home" ? "" : home;
+const to = (h) => /^https?:/.test(h) ? h : h[0] === "#" ? up + h : root + h;
+const at = { features: "product", guide: "product", home: "", architecture: "engineering", research: "evidence", blog: "evidence" }[here] || "";
+const support = here === "funding" ? "#contact" : `${root}funding/`;
+const mark = `${LOGO}TynBase`;
+---
+<div class="news" role="region" aria-label="Project status"><canvas data-pixels="bar" aria-hidden="true"></canvas><a href={`${up}#known-cases`}><b>Early development, not ready for use.</b> <u>See what works today</u></a></div>
+<header class="top" id="top">
+  <div class="bar">
+    <a class="mark" href={home} set:html={mark} />
+    <nav class="nav" aria-label="Main"><ul>
+      {MENUS.map((m, i) => <li><a class="nl" href={root + m.href} data-m={i} data-here={m.key === at ? 1 : undefined}>{m.key === at && <i class="here" />}{m.name}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></a>
+      <div class="mp" id={`menu-${m.key}`} hidden><div class="mcols">{m.cols.map(([t, items]) => <div><p class="mt">{t}</p><ul>{items.map(([h, ic, n, d]) => <li><a href={to(h)}><Fragment set:html={ico(I[ic])} /><span><b>{n}</b>{d}</span></a></li>)}</ul></div>)}</div><a class="mart" href={to(m.art[0])}><Fragment set:html={m.art[3]} /><span><b>{m.art[1]}</b>{m.art[2]}</span></a></div></li>)}
+      <li><a class="nl" href={`${root}research/`}>Results</a></li>
+      <li><a class="nl" href={`${root}funding/`} aria-current={here === "funding" ? "page" : undefined}>{here === "funding" && <i class="here" />}Funding</a></li>
+    </ul></nav>
+    <div class="tools">
+      <button class="seek" aria-label="Search" type="button" data-find hidden><Fragment set:html={ico(I.search)} /><span>Search</span><kbd>/</kbd></button>
+      <a class="git" href={GH} aria-label="TynBase on GitHub" set:html={CAT} />
+      <a class="btn main small" href={support}>Support<span class="wd">&nbsp;TynBase</span></a>
+      <details class="menu"><summary aria-label="Menu"><i></i><i></i></summary>
+        <nav class="msheet" aria-label="Menu"><div class="sgrid">{MENUS.map((m) => <div><p class="mt">{m.name}</p><ul>{m.cols.flatMap((c) => c[1]).map(([h, ic, n]) => <li><a href={to(h)}><Fragment set:html={ico(I[ic])} />{n}</a></li>)}</ul></div>)}<div><p class="mt">Project</p><ul><li><a href={`${root}funding/`}><Fragment set:html={ico(I.heart)} />Funding</a></li><li><a href={GH}><Fragment set:html={CAT} />GitHub</a></li></ul></div></div><a class="btn main" href={support}>Support TynBase</a></nav></details>
+    </div>
+    <span class="prog" aria-hidden="true"></span>
+  </div>
+</header>

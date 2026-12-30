@@ -1,0 +1,49 @@
+---
+// Every page of the site. The stylesheet is trimmed to what the page uses and put into it by tyn/inline.mjs.
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Find from "../components/Find.astro";
+import NextUp from "../components/NextUp.astro";
+import "../styles/site.css";
+import "../styles/transitions.css";
+const { here = "", title, description, body, uses = {}, preview = false } = Astro.props;
+// Links between pages are relative, so the site also works from a folder.
+// The 404 page is served at any depth, so its links start at the base instead.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = here === "404" ? base : "../".repeat(Astro.url.pathname.slice(import.meta.env.BASE_URL.length).split("/").filter((x) => x && !x.endsWith(".html")).length);
+const drafts = !!process.env.TYN_DRAFTS || preview;
+// Chrome and Edge prepare a page as soon as a pointer rests on its link. Other browsers fetch it, see src/client/main.js.
+// The one script that runs before the first picture. It lets the browser draw the top of the page before it works out the rest, and it says which way a page change goes: on to a later page of the site, or back.
+const first = `(d=>{d.classList.add("js");if(!location.hash&&!document.prerendering&&performance.getEntriesByType("navigation")[0]?.type==="navigate"){d.classList.add("early");requestAnimationFrame(()=>setTimeout(()=>d.classList.remove("early")))}const O=["","guide","features","architecture","research","blog","funding"];addEventListener("pagereveal",e=>{const v=e.viewTransition,f=window.navigation?.activation?.from?.url;if(!v||!f)return;try{if(sessionStorage.getItem("tyn-still"))return v.skipTransition()}catch{}const r=new URL(d.dataset.root||"./",location).pathname,n=u=>{const p=new URL(u,location).pathname.slice(r.length).split("/");return O.indexOf(p[0])+(p[1]?.5:0)};v.types?.add(n(location.href)<n(f)?"back":"on")})})(document.documentElement)`;
+const rules = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}*` }, { not: { href_matches: "/*.csv" } }] }, eagerness: "moderate" }] });
+---
+<!DOCTYPE html>
+<html lang="en" data-root={root}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+{here !== "404" && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>}
+{description && <meta name="description" content={description}>}
+{drafts && <meta name="robots" content="noindex">}
+<meta name="theme-color" content="#090f1c">
+<link rel="icon" href={`${root}assets/icon.svg`} type="image/svg+xml">
+<link rel="apple-touch-icon" href={`${root}assets/touch-icon.png`}>
+<link rel="preload" href={`${base}assets/fonts/inter.woff2`} as="font" type="font/woff2" crossorigin>
+{uses.math && <link rel="stylesheet" href={`${root}assets/math/katex.css`}>}
+<script is:inline set:html={first} />
+<script is:inline type="speculationrules" set:html={rules} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<Header here={here} root={root} />
+<main id="main">
+<Fragment set:html={body.replaceAll("{{root}}", root)} />
+<NextUp here={here} root={root} />
+</main>
+<Footer here={here} root={root} />
+<Find />
+<script>import "../client/main.js";</script>
+<script>import "../client/pixels.js";</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+---
+import Base from "../layouts/Base.astro";
+import { home } from "../sections/home.mjs";
+const title = "TynBase | See what a change really did to PostgreSQL";
+const description = "TynBase gives an automated change to a PostgreSQL database its own disposable copy, then checks the final rows and every row that a committed transaction touched.";
+---
+<Base here="home" title={title} description={description} body={home(!!process.env.TYN_DRAFTS)} />
+<script>import "../client/hero.js";</script>

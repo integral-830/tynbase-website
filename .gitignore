@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-drafts
+dist-sample
+.astro
+.DS_Store
+.env*

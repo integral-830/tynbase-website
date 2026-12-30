@@ -1,0 +1,20 @@
+---
+import { GH, LOGO } from "../site.mjs";
+const { here, root } = Astro.props, home = root || "./", up = here === "home" ? "" : home;
+const COLS = [
+  ["Product", [["Should you use it?", `${root}guide/`], ["Example report", `${up}#example-report`], ["Branch timeline", `${up}#timeline`], ["How it works", `${up}#how-it-works`], ["Features", `${root}features/`], ["Limits", `${up}#limits`]]],
+  ["Engineering", [["Architecture", `${root}architecture/`], ["Try it yourself", `${root}guide/#try`], ["Every step", `${root}features/#steps`], ["Failure behavior", `${up}#failures`], ["Source code", GH], ["Apache 2.0 license", `${GH}/blob/main/LICENSE`]]],
+  ["Evidence", [["Test results", `${root}research/`], ["Evidence library", `${root}research/#evidence`], ["Timing setup", `${root}guide/#timing`], ["Build Journal", `${root}blog/`], ["Known cases", `${up}#known-cases`]]],
+  ["Support", [["Funding", `${root}funding/`], ["What is due", `${root}funding/#due`], ["Contact the founder", `${root}funding/#contact`]]],
+];
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="mark" href={home} set:html={`${LOGO}TynBase`} /><p>Checks what an automated change really did to PostgreSQL.</p><a class="live" href={`${up}#known-cases`}><i></i>Early development, not ready for use</a></div>
+      {COLS.map(([name, links]) => <nav aria-label={name}><h2>{name}</h2><ul>{links.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></nav>)}
+    </div>
+    <canvas class="word" data-pixels="word" aria-hidden="true"></canvas>
+    <div class="fend"><p>© 2026 Ayush Verma. TynBase is licensed under Apache 2.0.</p><button class="motion" type="button" data-motion hidden>Pause motion</button></div>
+  </div>
+</footer>

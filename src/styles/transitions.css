@@ -1,0 +1,38 @@
+/* From one page to the next. The browser holds a picture of the old page, and these rules lead into the new one.
+   No script takes part in the movement, and a browser that can't do it simply opens the page.
+   The order is always the same: the old words leave (0.1 s), then the new page comes in, its title last. */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.top{view-transition-name:top}
+.nl .here{view-transition-name:here}
+.wayside{view-transition-name:edge}
+.hero:not(.home)>canvas,.hero.lite>canvas{view-transition-name:picture}
+.hero:not(.home) .say>.tag{view-transition-name:kicker}
+.hero:not(.home) .say>h1{view-transition-name:title}
+::view-transition{background:#090f1c}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+/* Later pages of the site come in from the right, earlier ones from the left. */
+::view-transition-old(root){animation:vt-out .1s linear both}
+::view-transition-new(root){animation:vt-in .36s .08s cubic-bezier(.2,.75,.25,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateX(var(--to,-10px))}}
+@keyframes vt-in{from{opacity:0;transform:translateX(var(--from,28px))}}
+html:active-view-transition-type(back)::view-transition-new(root){--from:-28px}
+html:active-view-transition-type(back)::view-transition-old(root){--to:10px}
+/* The header stays where it is. Only the mark beside the current menu travels. */
+::view-transition-group(top){z-index:5}::view-transition-group(here){z-index:6;animation-duration:.5s}
+::view-transition-old(top){animation:none;opacity:0}::view-transition-new(top){animation:none}
+::view-transition-old(here):only-child,::view-transition-old(edge):only-child{animation:vt-gone .1s linear both}
+/* The line above the title, then the title. */
+::view-transition-group(title),::view-transition-group(kicker){animation:none}
+::view-transition-old(title),::view-transition-old(kicker){animation:vt-gone .1s linear both}
+::view-transition-new(kicker){animation:vt-rise .34s .1s cubic-bezier(.2,.75,.25,1) both}
+::view-transition-new(title){animation:vt-rise .42s .13s cubic-bezier(.2,.75,.25,1) both}
+@keyframes vt-gone{to{opacity:0}}@keyframes vt-rise{from{opacity:0;transform:translateY(20px)}}@keyframes vt-show{from{opacity:0}}
+/* The moving picture of a page gives way to the next one. */
+::view-transition-group(picture){animation:none}::view-transition-old(picture){animation:vt-gone .12s linear both}::view-transition-new(picture){animation:vt-show .45s .1s linear both}
+/* In the journal, the card of an entry grows into its page: the same picture and the same title. Every other card leaves with the old page. */
+::view-transition-group(.entry){animation-duration:.46s}
+::view-transition-old(.cover),::view-transition-new(.cover){width:100%;height:100%;object-fit:cover;overflow:clip;border-radius:12px}
+::view-transition-old(.entry){animation:vt-gone .14s linear both}::view-transition-new(.entry){animation:vt-show .2s linear both}
+::view-transition-old(.entry):only-child{animation-duration:.1s}::view-transition-new(.entry):only-child{animation:vt-show .3s .12s linear both}
+}

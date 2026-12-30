@@ -1,0 +1,5 @@
+---
+import Base from "../../layouts/Base.astro";
+import { journal } from "../../sections/journal.mjs";
+---
+<Base here="blog" {...journal(!!process.env.TYN_DRAFTS)} />

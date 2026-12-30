@@ -1,0 +1,4 @@
+---
+import { I, ico } from "../site.mjs";
+---
+<dialog class="find" id="find" aria-label="Search TynBase"><form method="dialog"><label><Fragment set:html={ico(I.search)} /><span class="sr">Search the site</span><input id="find-in" type="text" placeholder="Search steps, cases and results" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="find-out" aria-autocomplete="list"></label><button class="bt" value="close">Close</button></form><ul id="find-out" role="listbox" aria-label="Results"></ul><p class="fhint"><span id="find-n" role="status"></span><span><kbd>↑</kbd><kbd>↓</kbd> move, <kbd>Enter</kbd> open</span></p></dialog>

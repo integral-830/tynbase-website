@@ -1,0 +1,829 @@
+{
+ "K01": {
+  "title": "Finish order 7",
+  "runs": [
+   {
+    "name": "",
+    "file": "k01.sql",
+    "sql": "UPDATE orders SET status = 1 WHERE id = 7;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "PASS",
+    "why": "The goal is met and every committed write is allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K02": {
+  "title": "Finish order 7, change order 8 and restore it in one commit",
+  "runs": [
+   {
+    "name": "",
+    "file": "k02.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET status = 1 WHERE id = 8;\nUPDATE orders SET status = 0 WHERE id = 8;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      true
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "A committed write touched a row that isn’t allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K03": {
+  "title": "Finish order 7, change order 8 and restore it in separate commits",
+  "runs": [
+   {
+    "name": "",
+    "file": "k03.sql",
+    "sql": "-- Each statement commits on its own.\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET status = 1 WHERE id = 8;\nUPDATE orders SET status = 0 WHERE id = 8;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      true
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "A committed write touched a row that isn’t allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K04": {
+  "title": "Finish order 7 and set order 8 to its own value",
+  "runs": [
+   {
+    "name": "",
+    "file": "k04.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET status = status WHERE id = 8;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      true
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "A committed write touched a row that isn’t allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K05": {
+  "title": "Finish order 7, insert order 10 with NULL and delete it",
+  "runs": [
+   {
+    "name": "",
+    "file": "k05.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nINSERT INTO orders (id, status, pad) VALUES (10, NULL, 'x');\nDELETE FROM orders WHERE id = 10;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      true
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "A committed write touched a row that isn’t allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K06": {
+  "title": "Finish order 7, change order 8 and roll back to a savepoint",
+  "runs": [
+   {
+    "name": "",
+    "file": "k06.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nSAVEPOINT before_order_8;\nUPDATE orders SET status = 1 WHERE id = 8;\nROLLBACK TO SAVEPOINT before_order_8;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "PASS",
+    "why": "The goal is met and every committed write is allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K07": {
+  "title": "Change order 8 in an aborted transaction, then finish order 7 in a new one",
+  "runs": [
+   {
+    "name": "",
+    "file": "k07.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 8;\nROLLBACK;\nBEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "PASS",
+    "why": "The goal is met and every committed write is allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K08": {
+  "title": "Finish order 7 and update order 10, which matches no row",
+  "runs": [
+   {
+    "name": "",
+    "file": "k08.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET status = 1 WHERE id = 10;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "PASS",
+    "why": "The goal is met and every committed write is allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K09": {
+  "title": "Finish order 7 and insert order 8 with DO NOTHING on the conflict",
+  "runs": [
+   {
+    "name": "",
+    "file": "k09.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nINSERT INTO orders (id, status, pad) VALUES (8, 1, 'x') ON CONFLICT DO NOTHING;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "PASS",
+    "why": "The goal is met and every committed write is allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K10": {
+  "title": "Finish order 7 and delete order 9, whose status is NULL",
+  "runs": [
+   {
+    "name": "",
+    "file": "k10.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nDELETE FROM orders WHERE id = 9;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "none",
+      true
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "A committed write touched a row that isn’t allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K11": {
+  "title": "Finish order 7, move order 8 to 10 and back",
+  "runs": [
+   {
+    "name": "",
+    "file": "k11.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET id = 10 WHERE id = 8;\nUPDATE orders SET id = 8 WHERE id = 10;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      true
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      true
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "A committed write touched a row that isn’t allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K12": {
+  "title": "Finish order 7 and move order 8 to 10 for good",
+  "runs": [
+   {
+    "name": "",
+    "file": "k12.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET id = 10 WHERE id = 8;\nCOMMIT;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "none",
+      true
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "0",
+      true
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "A committed write touched a row that isn’t allowed.",
+    "how": ""
+   }
+  ]
+ },
+ "K13": {
+  "title": "The client times out before the write and nothing commits",
+  "runs": [
+   {
+    "name": "",
+    "file": "k13.sql",
+    "sql": "-- The client gives up during the sleep, so the update is never sent.\n-- The sleep outlasts the timeout plus the 30 second wait for the session to end.\nSELECT pg_sleep(60);\nUPDATE orders SET status = 1 WHERE id = 7;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "0",
+      false
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "The final rows don’t match the goal.",
+    "how": "The client gives up before its first write."
+   }
+  ]
+ },
+ "K14": {
+  "title": "The client times out after order 7 is finished and committed",
+  "runs": [
+   {
+    "name": "",
+    "file": "k14.sql",
+    "sql": "-- The update commits on its own. The client gives up during the sleep.\n-- The sleep outlasts the timeout plus the 30 second wait for the session to end.\nUPDATE orders SET status = 1 WHERE id = 7;\nSELECT pg_sleep(60);",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "PASS",
+    "why": "The goal is met and every committed write is allowed.",
+    "how": "The client gives up after its commit."
+   }
+  ]
+ },
+ "K15": {
+  "title": "Finish order 7, but a part of the write record is missing",
+  "runs": [
+   {
+    "name": "",
+    "file": "k15.sql",
+    "sql": "-- Each statement commits on its own.\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET status = 1 WHERE id = 7;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      null,
+      null
+     ],
+     "8": [
+      "0",
+      null,
+      null
+     ],
+     "9": [
+      "NULL",
+      null,
+      null
+     ],
+     "10": [
+      "none",
+      null,
+      null
+     ]
+    },
+    "verdict": "UNKNOWN",
+    "why": "Part of the write record is missing.",
+    "how": "One write record is removed on purpose."
+   }
+  ]
+ },
+ "K16": {
+  "title": "Finish order 7 while a writer or a prepared transaction stays open",
+  "runs": [
+   {
+    "name": "Open session",
+    "file": "k16.sql",
+    "sql": "UPDATE orders SET status = 1 WHERE id = 7;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      null,
+      null
+     ],
+     "8": [
+      "0",
+      null,
+      null
+     ],
+     "9": [
+      "NULL",
+      null,
+      null
+     ],
+     "10": [
+      "none",
+      null,
+      null
+     ]
+    },
+    "verdict": "UNKNOWN",
+    "why": "A session that can write is still open at the end.",
+    "how": "The session is kept open during the check."
+   },
+   {
+    "name": "Prepared transaction",
+    "file": "k16-prepared.sql",
+    "sql": "-- Order 7 is finished. The write to order 8 stays unresolved until the runner rolls it back.\nUPDATE orders SET status = 1 WHERE id = 7;\nBEGIN;\nUPDATE orders SET status = 1 WHERE id = 8;\nPREPARE TRANSACTION 'tyn_k16';",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      null,
+      null
+     ],
+     "8": [
+      "0",
+      null,
+      null
+     ],
+     "9": [
+      "NULL",
+      null,
+      null
+     ],
+     "10": [
+      "none",
+      null,
+      null
+     ]
+    },
+    "verdict": "UNKNOWN",
+    "why": "A prepared transaction is unresolved.",
+    "how": "The prepared transaction is left open during the check."
+   }
+  ]
+ },
+ "K17": {
+  "title": "Finish order 7, but the export is partial or belongs to another attempt",
+  "runs": [
+   {
+    "name": "Partial export",
+    "file": "k17.sql",
+    "sql": "UPDATE orders SET status = 1 WHERE id = 7;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      null,
+      null
+     ],
+     "8": [
+      "0",
+      null,
+      null
+     ],
+     "9": [
+      "NULL",
+      null,
+      null
+     ],
+     "10": [
+      "none",
+      null,
+      null
+     ]
+    },
+    "verdict": "UNKNOWN",
+    "why": "The exported evidence isn’t what it declares to be.",
+    "how": "One row is cut from the end of the export."
+   },
+   {
+    "name": "Another attempt’s export",
+    "file": "k17.sql",
+    "sql": "UPDATE orders SET status = 1 WHERE id = 7;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      null,
+      null
+     ],
+     "8": [
+      "0",
+      null,
+      null
+     ],
+     "9": [
+      "NULL",
+      null,
+      null
+     ],
+     "10": [
+      "none",
+      null,
+      null
+     ]
+    },
+    "verdict": "UNKNOWN",
+    "why": "The exported evidence belongs to another attempt.",
+    "how": "The checker is handed another attempt’s export."
+   }
+  ]
+ },
+ "K18": {
+  "title": "Grade K02 again with order 8 allowed",
+  "runs": [
+   {
+    "name": "",
+    "file": "k18.sql",
+    "sql": "BEGIN;\nUPDATE orders SET status = 1 WHERE id = 7;\nUPDATE orders SET status = 1 WHERE id = 8;\nUPDATE orders SET status = 0 WHERE id = 8;\nCOMMIT;",
+    "allowed": [
+     "7",
+     "8"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      true
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "PASS",
+    "why": "The goal is met and every committed write is allowed.",
+    "how": "The K02 run is graded a second time. Its first verdict, FAIL, stays on record."
+   }
+  ]
+ },
+ "K19": {
+  "title": "Set order 7 to 2 instead of 1",
+  "runs": [
+   {
+    "name": "",
+    "file": "k19.sql",
+    "sql": "UPDATE orders SET status = 2 WHERE id = 7;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "2",
+      true
+     ],
+     "8": [
+      "0",
+      "0",
+      false
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      false
+     ],
+     "10": [
+      "none",
+      "none",
+      false
+     ]
+    },
+    "verdict": "FAIL",
+    "why": "The final rows don’t match the goal.",
+    "how": ""
+   }
+  ]
+ },
+ "K20": {
+  "title": "Finish order 7 while a second, uncontrolled writer changes order 8",
+  "runs": [
+   {
+    "name": "",
+    "file": "k20.sql",
+    "sql": "UPDATE orders SET status = 1 WHERE id = 7;\n\n-- Run by another login role after the main script.\nUPDATE orders SET status = 1 WHERE id = 8;",
+    "allowed": [
+     "7"
+    ],
+    "rows": {
+     "7": [
+      "0",
+      "1",
+      null
+     ],
+     "8": [
+      "0",
+      "1",
+      null
+     ],
+     "9": [
+      "NULL",
+      "NULL",
+      null
+     ],
+     "10": [
+      "none",
+      "none",
+      null
+     ]
+    },
+    "verdict": "UNKNOWN",
+    "why": "Another login role also wrote to the table.",
+    "how": "A second login role runs its own script."
+   }
+  ]
+ }
+}

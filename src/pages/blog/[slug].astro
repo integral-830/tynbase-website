@@ -1,0 +1,7 @@
+---
+// One page for each file in content/journal/. A draft only gets one with "npm run drafts" or "npm run write".
+import Base from "../../layouts/Base.astro";
+import { articles } from "../../sections/journal.mjs";
+export const getStaticPaths = () => articles(!!process.env.TYN_DRAFTS).map((a) => ({ params: { slug: a.slug }, props: a }));
+---
+<Base here="blog" {...Astro.props} />

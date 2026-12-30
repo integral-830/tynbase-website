@@ -1,0 +1,6 @@
+---
+import Base from "../layouts/Base.astro";
+import { funding } from "../sections/funding.mjs";
+const description = "What the open speed limits of TynBase need, and how to contact the founder.";
+---
+<Base here="funding" title="Support TynBase" description={description} body={funding()} />
