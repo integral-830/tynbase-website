@@ -1,6 +1,7 @@
 ---
 title: "How to keep the writes that disappear from a final diff"
-status: queued
+status: published
+date: 2026-12-31
 category: Development Journal
 summary: "Fold a sequence of updates into a starting value, an ending value and a set of touched keys, including the keys that end unchanged."
 tags: [PostgreSQL, Transactions]
