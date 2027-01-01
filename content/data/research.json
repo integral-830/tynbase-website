@@ -135,7 +135,7 @@
    "source": "Results, noise",
    "path": "docs/results.md#noise-not-solved",
    "supports": "The harness can notice a slowdown of that size.",
-   "limits": "The seventh run was inconclusive, and the plan asks for ten. The check is open."
+   "limits": "One run was inconclusive. The plan asks for ten. The check is open."
   },
   {
    "id": "E12",

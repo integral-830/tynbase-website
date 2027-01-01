@@ -1,3 +1,4 @@
+import { byline, profile, metadata } from "../publication.mjs";
 import { esc, head, ico, I } from "../site.mjs";
 import { GLYPHS } from "./arts.mjs";
 import { posts, text, when, CATEGORIES } from "../content.mjs";
@@ -24,8 +25,9 @@ export const journal = (drafts) => {
     title: "Build Journal | TynBase",
     description: "How TynBase is being built: decisions, research notes, development logs and benchmarks, with the setbacks left in.",
     body: `<section class="hero lite"><canvas data-pixels="log" aria-hidden="true"></canvas><div class="wrap"><div class="say"><p class="tag">Build Journal</p>
-    <h1>Building TynBase, with the setbacks left in.</h1>
-    <p class="lead">Decisions, research notes, development logs and benchmarks. A result that went nowhere gets the same space as one that worked.</p></div></div></section>
+    <h1>Building TynBase</h1>
+    <p class="lead">How do you check a database change that leaves no trace in the final rows? Follow the work from the first SQL examples to measurements on disposable branches.</p>
+    <div class="acts"><a class="btn main" href="#series">Read in order</a><a class="btn" href="{{root}}research/">Experiments</a><a class="btn" href="{{root}}${profile}">Ayush Verma</a><a class="btn" href="{{root}}rss.xml">RSS</a></div></div></div></section>
 <section class="sec wrap feedband" aria-labelledby="feed-h"><h2 class="sr" id="feed-h">Entries</h2>
   ${all.length ? `${used.length > 1 ? `<fieldset class="filters" id="feed-filter" hidden><legend class="sr">Filter by category</legend>${["All", ...used].map((c, i) => `<label><input type="radio" name="feed" id="feed-${i}" value="${i ? slugged(c) : ""}"${i ? "" : " checked"}><span>${esc(c)}</span></label>`).join("")}</fieldset>` : ""}
   <ol class="feed" id="feed">${all.map((p, i) => `<li data-cat="${slugged(p.category)}"><div class="cover"${vt("cover", p)}>${cover(p.slug, i ? 30 : 48, i ? 15 : 26)}</div><div class="fbody"><div class="fmeta">${p.status !== "published" ? '<span class="chip draft">Draft</span>' : ""}${stamp(p)}<span class="muted">${esc(p.category)}</span></div>
@@ -34,16 +36,27 @@ export const journal = (drafts) => {
     : `<div class="empty"><div><h3>The first entries are being written.</h3><p>Until then, the work itself is public.</p></div>
     <ul class="doors"><li><a href="https://github.com/integral-830/tynbase/commits/main/"><h3>Commits</h3><p>Every change to the test data, the cases and the checker.</p></a></li><li><a href="{{root}}#example-report"><h3>Example report</h3><p>Twenty public cases, replayed write by write.</p></a></li></ul></div>`}
 </section>
-<section class="sec wrap" aria-labelledby="sorts-h">${head("What goes in", "sorts-h", "Four kinds of entry.", "Each one is dated by the day it happened, not the day it was written up.")}
+<section class="sec wrap" id="series"><h2>Engineering series</h2>
+  <details class="experiment"><summary>Development timeline · December 2026 to January 2027</summary>
+    <p>27 December · We began with fixture expectations and an independent PostgreSQL checker.</p>
+    <p>28–29 December · We measured preparation and startup, then rejected a tuning change when its mean latency deteriorated.</p>
+    <p>30 December · We corrected the trigger inventory and repeated the ZFS checks.</p>
+    <p>31 December · A schedule expanded unexpectedly. A second rehearsal exposed explicit reader limits.</p>
+    <p>1 January · We accepted scoped results through S005. The injected-delay test missed on its fifth run. <a href="{{root}}research/#measurements">Inspect the measurements</a>.</p>
+  </details>
+  <ol class="archive">${[...all].sort((a,b)=>a.order-b.order).map(p=>`<li><time>${p.date ? when(p.date) : "Preview"}</time><a href="{{root}}blog/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ol></section>
+<section class="sec wrap" aria-labelledby="sorts-h">${head("What goes in", "sorts-h", "Four kinds of entry.", "Publication dates are shown on each article. Experiment dates appear in the reports.")}
   <dl class="facts3 four moves">${SORTS.map(([t, d], i) => `<div><dt>${GLYPHS[["fork", "note", "days", "bars"][i]]}${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
 </section>`,
   };
 };
-export const articles = (drafts) => posts(drafts).map((p, i, all) => {
+export const articles = (drafts) => posts(drafts).map((p, _, all) => {
   const t = text(p, all), parts = p.toc === false ? [] : t.toc;
-  const near = [all[i + 1], all[i - 1]].filter(Boolean);
+  const series = [...all].sort((a,b)=>a.order-b.order), index = series.indexOf(p);
+  const near = [series[index-1],series[index+1]].filter(Boolean);
+  const related = all.find(q => q !== p && !near.includes(q) && q.category === p.category);
   return {
-    slug: p.slug, assets: t.assets, uses: t.uses, title: `${p.title} | Build Journal`, description: p.summary, preview: p.status !== "published",
+    schema: metadata(p), slug: p.slug, assets: t.assets, uses: t.uses, title: `${p.title} | Build Journal`, description: p.summary, preview: p.status !== "published",
     body: `<article class="wrap post">
     <header class="post-title">
       <p class="crumbs"><a href="{{root}}blog/">${ico("M17 10H3m6-6-6 6 6 6")}Build Journal</a><span aria-hidden="true">/</span>${esc(p.category)}</p>
@@ -51,7 +64,7 @@ export const articles = (drafts) => posts(drafts).map((p, i, all) => {
       <p class="lead">${esc(p.summary)}</p>
       <div class="fmeta">
         ${p.status !== "published" ? '<span class="chip draft">Draft</span>' : ""}
-        ${p.author ? `<span>${esc(p.author)}</span>` : ""}
+        ${byline(p.author)}
         ${stamp(p)}
         ${p.updated ? `<span>Updated ${when(p.updated)}</span>` : ""}
         <span class="read-time">${ico("M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M10 5v5l3 2")}${minutes(t)} min read</span>
@@ -65,8 +78,9 @@ export const articles = (drafts) => posts(drafts).map((p, i, all) => {
         ${parts.map((x) => `<a class="d${x.depth}" href="#${x.id}">${x.text}</a>`).join("")}
       </details>
     </nav>` : ""}
-    <div class="prose">${t.html}</div>
+    <div class="prose">${t.html}
+    <p class="series-links"><a href="{{root}}blog/#series">All articles</a>${related ? ` · Also in ${esc(p.category)} · <a href="{{root}}blog/${related.slug}/">${esc(related.title)}</a>` : ""}</p></div>
   </article>
-  ${near.length ? `<section class="wrap others" aria-label="More entries"><h2>More entries</h2><ol class="feed two">${near.map((q) => `<li><div class="cover"${vt("cover", q)}>${cover(q.slug, 48, 12)}</div><div class="fbody"><div class="fmeta">${stamp(q)}<span class="muted">${esc(q.category)}</span></div><h3${vt("name", q)}><a href="{{root}}blog/${q.slug}/">${esc(q.title)}</a></h3></div></li>`).join("")}</ol></section>` : ""}`,
+  ${near.length ? `<section class="wrap others" aria-label="More entries"><h2>In this series</h2><ol class="feed two">${near.map((q) => `<li><div class="cover"${vt("cover", q)}>${cover(q.slug, 48, 12)}</div><div class="fbody"><div class="fmeta">${q === series[index-1] ? "Previous" : "Next"} · ${stamp(q)}<span class="muted">${esc(q.category)}</span></div><h3${vt("name", q)}><a href="{{root}}blog/${q.slug}/">${esc(q.title)}</a></h3></div></li>`).join("")}</ol></section>` : ""}`,
   };
 });

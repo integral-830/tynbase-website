@@ -1,6 +1,8 @@
 ---
 title: "Can your database benchmark tell two builds apart?"
-status: queued
+status: published
+date: 2027-01-01
+author: Ayush Verma
 category: Benchmarks
 summary: "Use paired runs, an A/A comparison and a decision rule written in advance to find out what a database benchmark can tell you."
 tags: [PostgreSQL, Measurement]
@@ -81,13 +83,16 @@ A comparison should also say what would change your mind. If the interval crosse
 Before collecting timings, deliberately omit one side from the schedule query and write a check that identifies the incomplete pair. Then decide what the report should say if that happened during measurement. A benchmark is easier to trust when its behavior on missing information is as explicit as its behavior on a successful run.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Where this leaves the experiment
+
+The six pairs above illustrate ordering. Our [delay experiment](when-a-delay-goes-missing.md) used ten pairs per run. A change can look convincing and still miss the detection rule.
 
 ## Sources
 
 - [NIST on paired observations](https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm)
 - [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
 - [Generating a series in SQL](https://www.postgresql.org/docs/18/functions-srf.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
 - [NIST on randomized block designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm)
 - [NIST on confidence intervals](https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm)

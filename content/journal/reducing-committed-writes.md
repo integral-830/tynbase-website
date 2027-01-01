@@ -1,7 +1,9 @@
 ---
 title: "How to keep the writes that disappear from a final diff"
 status: published
+updated: 2027-01-01
 date: 2026-12-31
+author: Ayush Verma
 category: Development Journal
 summary: "Fold a sequence of updates into a starting value, an ending value and a set of touched keys, including the keys that end unchanged."
 tags: [PostgreSQL, Transactions]
@@ -88,7 +90,10 @@ Some update messages also leave out information that the reducer needs. The publ
 Try inserting an identifier and deleting it in the same transaction. Both endpoints are absent. The touched set should still include the identifier. Then repeat the experiment with the insert and delete inside an abandoned transaction. This time the committed input should omit them. Those two tests put pressure on different parts of the pipeline even though the final table looks identical.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Update · 1 January 2027
+
+Our [component samples](/research/#measurements) separate repeated writes to the same key from a million distinct keys. The distinction matters because the reducer holds state per key. The component test bypasses the log reader and cannot establish memory use along the entire capture path.
 
 ## Sources
 
@@ -99,6 +104,6 @@ Try inserting an identifier and deleting it in the same transaction. Both endpoi
 - [Rolling back to a savepoint](https://www.postgresql.org/docs/18/sql-rollback-to.html)
 - [Comparing values that may be null](https://www.postgresql.org/docs/18/functions-comparison.html)
 - [Transaction callbacks and rollbacks](https://www.postgresql.org/docs/18/logicaldecoding-output-plugin.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL aggregate functions](https://www.postgresql.org/docs/18/functions-aggregate.html)

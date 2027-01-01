@@ -1,7 +1,9 @@
 ---
 title: "What PostgreSQL already gives TynBase"
 status: published
+updated: 2027-01-01
 date: 2026-12-30
+author: Ayush Verma
 category: Architecture Decisions
 summary: "An insert can encounter a conflict and leave the table alone. Following that statement shows which decisions PostgreSQL already makes."
 tags: [PostgreSQL, SQL]
@@ -79,7 +81,10 @@ There is a limit to the architectural conclusion, too. The public checks give us
 Change the repeated insert to `ON CONFLICT (item_no) DO UPDATE SET item_no = EXCLUDED.item_no`. Keep the same identifier and ask what should happen to the returned count. Then consider which observation would distinguish an update that retains a value from a skipped insert. That question leads directly from SQL semantics to the choice of a write recorder.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Update · 1 January 2027
+
+Case K09 exercises a conflict that skips an insert. Counting attempts at the client would be enough to manufacture an extra key. For a trigger ledger we need the effect that survives the statement and transaction. See the [capture alternatives](four-ways-to-record-writes.md).
 
 ## Sources
 
@@ -90,5 +95,5 @@ Change the repeated insert to `ON CONFLICT (item_no) DO UPDATE SET item_no = EXC
 - [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
 - [How TynBase prepares a seed](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/seed.md)
 - [Logical decoding and slots](https://www.postgresql.org/docs/18/logicaldecoding-explanation.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)

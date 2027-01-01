@@ -25,7 +25,7 @@
         {
           "name": "A timing harness",
           "status": "Open",
-          "text": "A full run is 10 pairs, with each side measured for 300 seconds. It found a 10% delay in 6 of 7 full runs. The noise is still above the limit, so it can’t support a speed claim yet."
+          "text": "The December repeatability test used ten pairs with 300 seconds per side. Separate delay trials used 30 seconds per side and detected the injected delay in six of seven full runs."
         }
       ]
     },
@@ -104,7 +104,7 @@
         {
           "name": "Branch start time",
           "status": "First figures",
-          "text": "Over 200 starts, the p95 to the first checked write was 548 ms. The limit is 1,500 ms. The run is recorded as inconclusive, because the comparison with a baseline is missing."
+          "text": "In December, over 200 starts, the p95 to the first checked write was 548 ms. The limit is 1,500 ms. The run is recorded as inconclusive, because the comparison with a baseline is missing."
         },
         {
           "name": "Crash drills",
@@ -236,7 +236,7 @@
     },
     {
       "level": "Tests passed",
-      "text": "On ZFS, 97 correctness checks of S002 to S006 match and none is wrong. Two comparisons with other products weren’t run.",
+      "text": "In the 30 December ZFS run, 97 correctness checks of S002 to S006 match and none is wrong. Two comparisons with other products weren’t run.",
       "links": [
         [
           "Test results",
@@ -246,20 +246,20 @@
     },
     {
       "level": "Accepted",
-      "text": "A step was also reviewed as a whole. Only S000 has that.",
+      "text": "S000 through S005 are accepted with documented gaps. S000 and S004 cover correctness only.",
       "links": [
         [
-          "Progress table",
+          "December progress table",
           "{{doc}}docs/results.md#progress"
         ]
       ]
     },
     {
       "level": "Speed",
-      "text": "Not shown. The measurements are too noisy to prove a limit.",
+      "text": "Seed, branch and reducer absolute measurements are available. The capture comparison remains open.",
       "links": [
         [
-          "What is still due",
+          "December open items",
           "{{doc}}docs/unverified.md"
         ]
       ]

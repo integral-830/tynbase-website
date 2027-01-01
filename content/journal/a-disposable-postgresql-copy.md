@@ -1,7 +1,9 @@
 ---
 title: "A disposable PostgreSQL copy for every change"
 status: published
+updated: 2027-01-01
 date: 2026-12-30
+author: Ayush Verma
 category: Architecture Decisions
 summary: "Follow a PostgreSQL seed from a fixed ZFS snapshot to two writable copies, and see what each trial can change."
 tags: [PostgreSQL, ZFS]
@@ -79,7 +81,10 @@ Try two changes that produce identical row counts but different schemas. Decide 
 TynBase's public results describe branch creation and cleanup checks with an unchanged seed. They leave concurrent trials open. A diagram with two branches shows how the copies relate to the snapshot and makes no claim about how many trials can run together.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Update · 1 January 2027
+
+On 1 January we recorded 200 fresh starts, timing all the way to a verified control write. The [sample distribution](/research/#measurements) includes connection setup. It cannot tell you how many branches the host could run at once.
 
 ## Sources
 
@@ -87,7 +92,7 @@ TynBase's public results describe branch creation and cleanup checks with an unc
 - [Creating and removing trial clones](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-cell/src/zfs.rs)
 - [OpenZFS snapshots and clones](https://openzfs.github.io/openzfs-docs/man/v2.4/7/zfsconcepts.7.html)
 - [Saving a query result as a table](https://www.postgresql.org/docs/18/sql-createtableas.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [Temporary tables](https://www.postgresql.org/docs/18/sql-createtable.html)
 - [Generating a series in SQL](https://www.postgresql.org/docs/18/functions-srf.html)

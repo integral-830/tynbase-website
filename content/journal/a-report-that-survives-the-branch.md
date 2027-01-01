@@ -1,6 +1,8 @@
 ---
 title: "A report that survives the branch"
-status: queued
+status: published
+date: 2027-01-01
+author: Ayush Verma
 category: Development Journal
 summary: "Can a reviewer change a write rule after the trial database is gone? Work backwards from that question to the facts a report would need."
 tags: [PostgreSQL, Testing]
@@ -89,7 +91,10 @@ Pick a proposed rule change and try to answer it from a written description of t
 K18 is an expected behavior in the public tests. The public results distinguish it from the cases exercised through the current capture and reduction path. This article describes a report design question. It makes no claim that the tool already provides a durable regrading service.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Where this leaves the experiment
+
+Offline regrading remains a design goal. The fixtures let us specify what a second evaluation should mean before a product reader can issue that verdict.
 
 ## Sources
 
@@ -99,6 +104,6 @@ K18 is an expected behavior in the public tests. The public results distinguish 
 - [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
 - [Decoded messages and reduction contract](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/lib.rs)
 - [Saving a query result as a table](https://www.postgresql.org/docs/18/sql-createtableas.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL aggregate functions](https://www.postgresql.org/docs/18/functions-aggregate.html)

@@ -1,18 +1,18 @@
 {
-  "source": "docs/results.md, docs/results/2026-12-30-zfs.json, docs/results/2026-12-29-postgresql.json and docs/unverified.md of the main repository, last updated 30 December 2026.",
-  "updated": "30 December 2026",
+  "source": "December 2026 project results and the 1 January 2027 research notebook at 2cd3af8.",
+  "updated": "1 January 2027",
   "steps": {
     "S000": {
       "title": "Test data, twenty known cases, independent checker",
       "short": "Known cases and checker",
       "status": "Accepted",
-      "correctness": "Accepted",
-      "speed": "Open: noise above the limit",
+      "correctness": "Accepted for correctness only",
+      "speed": "Calibration open",
       "text": "One command loads the orders table. Twenty scripts change it, and a separate checker says what each one really did.",
       "ran": [
         "Twenty known cases on unchanged PostgreSQL: 20 of 20",
         "Wrong rows put in on purpose: 10 of 10 caught",
-        "A 10% delay put in on purpose: found in 6 of 7 full runs, the seventh was inconclusive"
+        "December series · A 10% delay put in on purpose: found in 6 of 7 full runs, one was inconclusive"
       ],
       "due": [
         "Noise calibration",
@@ -24,9 +24,9 @@
     "S001": {
       "title": "Run records and comparison",
       "short": "Run records",
-      "status": "Passes",
-      "correctness": "Passes",
-      "speed": "Not measured",
+      "status": "Accepted",
+      "correctness": "Accepted with gaps",
+      "speed": "Delay test missed on run 5",
       "text": "Two builds run in turn. Each leaves one complete record, and a command says whether they differ.",
       "ran": [
         "Wrong rows put in on purpose: 10 of 10 caught",
@@ -34,22 +34,23 @@
       ],
       "due": [
         "Side-by-side timing",
-        "The first frozen baseline, RB-0"
+        "The first frozen baseline, RB-0",
+        "p99 repeatability and detection of all injected delays"
       ],
       "arch": "tradeoffs"
     },
     "S002": {
       "title": "Seed database on ZFS, signed manifest",
       "short": "Signed seed",
-      "status": "Passes",
-      "correctness": "Passes",
-      "speed": "First figures, not a pass",
+      "status": "Accepted",
+      "correctness": "Accepted with gaps",
+      "speed": "Preparation within absolute limit",
       "text": "Builds a stopped, read-only database with a signed manifest. Every trial starts from it.",
       "ran": [
         "Seed signatures and their refusals, on ZFS: match",
         "PostgreSQL’s own regression suite: 235 scheduled tests, pass",
         "K01 and K02 again on the build before this step: pass",
-        "Slowest of 5 seed builds, prepare time: 1.36 s"
+        "1 January · slowest preparation across five builds, 1.257 s"
       ],
       "due": [
         "Speed only: the comparison with a baseline"
@@ -59,46 +60,46 @@
     "S003": {
       "title": "One branch per trial",
       "short": "One branch per trial",
-      "status": "Passes",
-      "correctness": "Passes",
-      "speed": "First figures, not a pass",
+      "status": "Accepted",
+      "correctness": "Accepted with gaps",
+      "speed": "Startup within absolute limit",
       "text": "Each trial gets its own writable clone of the seed. Afterwards the clone is destroyed and the seed is kept.",
       "ran": [
         "100 branch cycles on ZFS: match, and the seed’s checksum is unchanged",
         "Crash drills and false startup evidence: match",
         "Undo, and K01, K02 and K15 on the build before this step: match",
-        "200 branch starts to the first checked write: p95 of 548 ms"
+        "1 January · 200 starts through a verified write, p95 727.976 ms"
       ],
       "due": [
-        "Speed only: the start time of a branch, compared with a baseline"
+        "Earlier build, previous build after undo and equal-size template comparison"
       ],
       "arch": "storage"
     },
     "S004": {
       "title": "Capture from the log",
       "short": "Capture from the log",
-      "status": "Passes",
-      "correctness": "Passes",
-      "speed": "Log size passes, rest not measured",
+      "status": "Accepted",
+      "correctness": "Accepted for correctness only",
+      "speed": "Log-size summaries uncredited",
       "text": "Reads every committed row change from PostgreSQL’s own log, between an opening and a closing mark.",
       "ran": [
         "Fifteen known cases on ZFS: match",
         "Decoder and marker checks: match",
-        "Disk quota reached during a read, a million-row read and a crash before the seal: match",
+        "Quota and crash drills matched. Million-row resource accounting was separate from the integrated reader.",
         "Trigger controls and undo: match",
-        "Log size per updated row: under the limit at all five row widths"
+        "Log size per updated row: under the limit at all five row widths in summaries only"
       ],
       "due": [
-        "Speed only: what capture costs"
+        "Capture cost, raw log-size samples, decode time, integrated memory and previous-build comparisons"
       ],
       "arch": "capture"
     },
     "S005": {
       "title": "Reduce the log to net changes",
       "short": "Net changes",
-      "status": "Passes",
-      "correctness": "Passes",
-      "speed": "Not measured",
+      "status": "Accepted",
+      "correctness": "Accepted with gaps",
+      "speed": "Isolated component within absolute limits",
       "text": "Turns the log into two lists: how each row ended, and which rows a committed transaction touched.",
       "ran": [
         "Fifteen known cases on ZFS: match, and a large-value case",
@@ -108,16 +109,16 @@
         "Undo: match"
       ],
       "due": [
-        "Speed only: what replaying the log costs"
+        "Integrated write cost and earlier-build comparisons"
       ],
       "arch": "capture"
     },
     "S006": {
       "title": "Comparison with trigger ledgers",
       "short": "Comparison with triggers",
-      "status": "Passes, two not run",
-      "correctness": "Passes; recheck of earlier steps and undo not judged; two comparisons not run",
-      "speed": "Not measured, so no method is chosen yet",
+      "status": "Qualification open",
+      "correctness": "Fixtures matched. Two comparisons excluded. Qualification open.",
+      "speed": "Timing qualification open, no method selected",
       "text": "Compares the log with three ledgers that triggers write, on the same clones.",
       "ran": [
         "Fifteen known cases with four capture methods: the planned verdict in 15 of 15, with each method",
@@ -126,7 +127,7 @@
       ],
       "due": [
         "Seal times, the cost of each ledger and the choice of a method",
-        "The recheck of the earlier steps, and undo: both need timing results that don’t exist yet",
+        "Complete timing evidence and integrated rechecks",
         "pg_rowbranch and Chronos DB: not run, because their source or version isn’t verified"
       ],
       "arch": "capture"

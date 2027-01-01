@@ -1,3 +1,4 @@
+import { measurements } from "./measurements.mjs";
 import { DOC, esc, head } from "../site.mjs";
 import { data } from "../content.mjs";
 import { chip } from "./features.mjs";
@@ -23,13 +24,14 @@ export const research = () => {
     description: "What was tested on TynBase, on which machine, and what came out: correctness results, first figures and open questions.",
     body: `<section class="hero lite"><canvas data-pixels="scan" aria-hidden="true"></canvas><div class="wrap">
   <div class="say"><p class="tag">Results</p><h1>What was tested, and what came out.</h1>
-    <p class="lead">Every correctness check of S002 to S006 that can be judged so far passes on PostgreSQL 18.7 and ZFS. The tool doesn’t give PASS or FAIL itself yet, and all speed limits are still open.</p>
-    <div class="acts"><a class="btn main" href="#evidence">Search the evidence</a><a class="btn" href="${DOC}docs/results.md">Read the full results</a></div></div>
+    <p class="lead">The January record covers seed preparation, branch startup, reduction and a missed delay. The December charts below preserve the original test scope. The capture comparison remains open.</p>
+    <div class="acts"><a class="btn main" href="#measurements">January measurements</a><a class="btn" href="#evidence">December evidence</a><a class="btn" href="${DOC}docs/results.md">December report</a></div></div>
   ${counts()}
   <p class="small dim">The first two ran on 30 December 2026, on ZFS 2.4.5 with 8 vCPU and 16 GB. The others ran on 29 December, on 4 vCPU without ZFS. A full bar means that all of them passed. The 22 not counted are 17 about speed, two not judged, two not run and one not due yet.</p>
 </div></section>
+${measurements()}
 <section class="sec wrap" id="evidence" aria-labelledby="ev-h">
-  ${head("Evidence library", "ev-h", "What we know, and how far it goes.", `These ${r.evidence.length} records come from the project’s own documentation. Each kind is marked, so an open question never reads like a result.`)}
+  ${head("Evidence library", "ev-h", "December 2026 evidence.", `These ${r.evidence.length} records come from the project’s own documentation. Each kind is marked, so an open question never reads like a result.`)}
   <div class="app db"><form class="finder" id="finder" role="search" hidden>
     <label for="find-q"><span class="sr">Search</span><input id="find-q" type="search" placeholder="Search claims, sources and limits" autocomplete="off"></label>
     <label for="find-topic"><span class="sr">Topic</span><select id="find-topic"><option value="">All topics</option>${uniq("topic").map(opt).join("")}</select></label>
@@ -46,10 +48,10 @@ export const research = () => {
 </section>
 <section class="sec wrap" id="methods" aria-labelledby="me-h">
   ${head("Write capture", "me-h", "Four ways to record a write, compared on ZFS.", "TynBase reads the log today. Three ledgers, written by triggers, recorded the same fifteen cases.")}
-  <div class="half mth">${methods()}<ul class="skipit one">${[["The verdict doesn’t depend on the method", "All four give the planned answer in every case. Six cases pass and nine fail."], ["The summary ledger has a limit", "It refuses a statement that changes one row more than once, with error 21000. The application’s statement then fails."], ["A plain trigger was tried too", "One that forbids the write allows K01 and blocks K02 to K05."], ["Cost isn’t measured", "So no method is chosen yet."], ["Two products weren’t run", "The source of pg_rowbranch 0.1.2 isn’t verified, and the pinned Chronos DB 0.9.5 couldn’t be verified. Nothing is claimed against either."]].map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join("")}</ul></div>
+  <div class="half mth">${methods()}<ul class="skipit one">${[["Matching fixture verdicts", "All four give the planned answer in every case. Six cases pass and nine fail."], ["The summary ledger has a limit", "It refuses a statement that changes one row more than once, with error 21000. The application’s statement then fails."], ["A plain trigger was tried too", "One that forbids the write allows K01 and blocks K02 to K05."], ["Cost isn’t measured", "So no method is chosen yet."], ["Two products weren’t run", "The source of pg_rowbranch 0.1.2 isn’t verified, and the pinned Chronos DB 0.9.5 couldn’t be verified. Nothing is claimed against either."]].map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join("")}</ul></div>
 </section>
 <section class="sec wrap" id="noise" aria-labelledby="no-h">
-  ${head("Open question", "no-h", "Why there is no speed claim yet.", "Two equal servers were timed against each other, in ten pairs of 300 seconds. They still differ more than the limits allow.")}
+  ${head("Open question", "no-h", "Why the December baseline stayed open.", "Two sides of the same build were timed in ten pairs of 300 seconds per side. The intervals were too wide.")}
   ${heartbeat(NOISE)}
 </section>`,
   };

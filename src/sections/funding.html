@@ -3,7 +3,7 @@
   <div class="wrap">
     <div class="say"><p class="tag">Funding</p>
       <h1>Help run the checks that are still open.</h1>
-      <p class="lead">TynBase is in early development. Its correctness checks pass on PostgreSQL 18.7 and ZFS. All of its speed limits still need runs on real, disposable machines.</p>
+      <p class="lead">TynBase is in early development. Its correctness checks pass on PostgreSQL 18.7 and ZFS. The remaining capture comparison needs dedicated database and load machines. The diagram shows the earlier calibration configuration.</p>
       <div class="acts"><a class="btn main" href="#contact">Contact the founder</a><a class="btn" href="#due">See what is due</a></div>
     </div>
     {{rig}}
@@ -11,16 +11,16 @@
 </section>
 
 <section class="sec wrap" id="due" aria-labelledby="pays-h">
-  <div class="head"><p class="tag">What is due</p><h2 id="pays-h">What real machines are needed for. <span>Correctness ran on one virtual machine. Speed can’t be shown that way.</span></h2></div>
+  <div class="head"><p class="tag">What is due</p><h2 id="pays-h">What real machines are needed for. <span>The next comparison must separate load generation from database work.</span></h2></div>
   <div class="pays">
     <div class="need moves"><h3>Needs measured hosts</h3><ul>
-      <li>{{glyph:noise}}<span class="mono">S000</span><b>Noise calibration</b><span>Every speed limit waits for this</span></li>
-      <li>{{glyph:days}}<span class="mono">S000</span><b>The injected delay</b><span>Found in 6 of 7 full runs, and the plan asks for ten</span></li>
+      <li>{{glyph:noise}}<span class="mono">S000</span><b>Noise calibration</b><span>Tail latency remains too variable</span></li>
+      <li>{{glyph:days}}<span class="mono">S000</span><b>The injected delay</b><span>On 1 January the fifth run missed it</span></li>
       <li>{{glyph:lanes}}<span class="mono">S001</span><b>Two builds, side by side</b><span>Their timing, and the first frozen baseline</span></li>
-      <li>{{glyph:cases}}<span class="mono">S003</span><b>Start time of a branch</b><span>The first figure still needs a baseline</span></li>
+      <li>{{glyph:cases}}<span class="mono">S003</span><b>Start time of a branch</b><span>Earlier-build comparison still open</span></li>
       <li>{{glyph:quota}}<span class="mono">S004</span><b>Cost of capture and replay</b><span>For the log, at S004 and S005</span></li>
       <li>{{glyph:seal}}<span class="mono">S006</span><b>The choice of a method</b><span>Seal times and the cost of each ledger</span></li></ul></div>
-    <div class="kindly"><h3>What the hosts look like</h3><p>A measured host with 4 vCPU, 32 GiB and a disk of at least 900 GB, and a separate load host with 4 vCPU. Both on one private network.</p><a href="#contact">Offer something</a></div>
+    <div class="kindly"><h3>Earlier calibration setup</h3><p>A measured host with 4 vCPU, 32 GiB and a disk of at least 900 GB, and a separate load host with 4 vCPU. Both on one private network.</p><a href="#contact">Offer something</a></div>
     <div class="free"><h3>Runs without them</h3><p>The twenty cases, the tests of the pure logic and the correctness checks. On 30 December, 97 of them matched on one virtual machine.</p></div>
   </div>
 </section>
@@ -33,7 +33,7 @@
       <div><div class="acts"><a class="btn main" href="mailto:andy.ayushverma@gmail.com?subject=TynBase%20funding">Write an email</a>
         <button class="btn" type="button" id="copy-email" data-copy="andy.ayushverma@gmail.com" data-said="copy-said" hidden>Copy address</button></div>
         <p role="status" id="copy-said" style="min-height:1.5em"></p></div>
-      <div><p class="who">Ayush Verma, founder and project maintainer</p>
+      <div><p class="who"><a href="{{root}}author/ayush-verma/">Ayush Verma</a> · Founder &amp; Lead Engineer, TynBase</p>
         <p style="margin-block:10px 14px">If you’d like to support the work or offer machines for it, write to Ayush and say what you have in mind.</p>
         <p><a href="https://github.com/integral-830">Ayush’s GitHub profile</a></p></div>
     </div>

@@ -1,7 +1,9 @@
 ---
 title: "How PostgreSQL turns the write-ahead log into row changes"
 status: published
+updated: 2027-01-01
 date: 2026-12-30
+author: Ayush Verma
 category: Research Notes
 summary: "Follow an update from SQL to a logical change message. See why transaction boundaries matter as much as the values in the message."
 tags: [PostgreSQL, WAL]
@@ -77,7 +79,10 @@ The example above exercises PostgreSQL transaction behavior. It never creates a 
 A useful exercise before building a consumer is to sketch a transaction that updates the same row twice. Put a savepoint between the updates. Trace the messages you expect when the transaction keeps both updates, then trace them again when it rolls back to the savepoint. That sketch tells you what the next stage must preserve when it reduces a stream to a small set of facts.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Update · 1 January 2027
+
+The temporary table models visibility. A real branch inherits a logical slot and we check the committed opening and closing markers around the attempt. If the reader reaches a limit before it can establish coverage, a partial list cannot serve as a complete answer. We saw this in the [wide-row rehearsal](one-pair-became-a-hundred.md).
 
 ## Sources
 
@@ -88,6 +93,6 @@ A useful exercise before building a consumer is to sketch a transaction that upd
 - [Capture boundaries and inherited slot](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-cell/src/lib.rs)
 - [Decoded messages and reduction contract](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/lib.rs)
 - [Returning data from modified rows](https://www.postgresql.org/docs/18/dml-returning.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL transactions and visibility](https://www.postgresql.org/docs/18/tutorial-transactions.html)

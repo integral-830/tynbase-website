@@ -6,6 +6,9 @@ import Find from "../components/Find.astro";
 import NextUp from "../components/NextUp.astro";
 import "../styles/site.css";
 import "../styles/transitions.css";
+import { absolute, organization } from "../publication.mjs";
+const schema = Astro.props.schema || organization;
+const post = schema["@type"] === "BlogPosting";
 const { here = "", title, description, body, uses = {}, preview = false } = Astro.props;
 // Links between pages are relative, so the site also works from a folder.
 // The 404 page is served at any depth, so its links start at the base instead.
@@ -26,6 +29,22 @@ const rules = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: `${i
 {here !== "404" && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>}
 {description && <meta name="description" content={description}>}
 {drafts && <meta name="robots" content="noindex">}
+<link rel="alternate" type="application/rss+xml" title="TynBase Build Journal" href={absolute("rss.xml")} />
+{!drafts && here !== "404" && <>
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+<meta property="og:type" content={post ? "article" : "website"} />
+{post && <>
+<meta property="og:image" content={schema.image} />
+<meta property="og:image:alt" content={schema.headline} />
+<meta property="article:published_time" content={schema.datePublished} />
+<meta property="article:modified_time" content={schema.dateModified} />
+<meta name="author" content={schema.author.name} />
+<meta name="twitter:card" content="summary_large_image" />
+</>}
+<script is:inline type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org", ...schema}).replaceAll("<","\\u003c")} />
+</>}
 <meta name="theme-color" content="#090f1c">
 <link rel="icon" href={`${root}assets/icon.svg`} type="image/svg+xml">
 <link rel="apple-touch-icon" href={`${root}assets/touch-icon.png`}>

@@ -1,6 +1,8 @@
 ---
 title: "What TynBase can check today and how to help"
-status: queued
+status: published
+date: 2027-01-01
+author: Ayush Verma
 category: Development Journal
 summary: "Read a public case, predict the facts and trace the gap between a working capture path and a tool that can judge a change."
 tags: [PostgreSQL, Contributing]
@@ -81,7 +83,10 @@ There is a practical implication for contributors. A reproducible disagreement b
 The simplest contribution to the opening example is a prediction. If the entry starts absent and ends absent after a committed insert and delete, what should the report retain? Write your answer down before consulting the reducer. That independent expectation is the beginning of a useful test.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Where this leaves the experiment
+
+The [January measurement record](/research/#measurements) supersedes the December status below. We formally accepted S000 through S005 within the scopes listed there. S000 and S004 cover correctness only. The S006 comparison remains open. No release verdict follows from this milestone.
 
 ## Sources
 
@@ -92,8 +97,8 @@ The simplest contribution to the opening example is a prediction. If the entry s
 - [Expected outcome for K18](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k18.json)
 - [Comparing values that may be null](https://www.postgresql.org/docs/18/functions-comparison.html)
 - [Combining query results with EXCEPT](https://www.postgresql.org/docs/18/queries-union.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL joins](https://www.postgresql.org/docs/18/queries-table-expressions.html)
 - [Scalar subqueries and nulls](https://www.postgresql.org/docs/18/sql-expressions.html)
 - [Primary keys and constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)

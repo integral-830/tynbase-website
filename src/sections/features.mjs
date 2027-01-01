@@ -2,7 +2,7 @@ import { DOC, esc, head, edge } from "../site.mjs";
 import { data } from "../content.mjs";
 import { AREAS } from "./figures.mjs";
 // Every status word used in the documentation, and how its mark looks: done, partly done or not started.
-export const STATES = { Accepted: "done", Passes: "done", "In use": "done", "Passes, two not run": "in-development", "First figures": "in-development", Open: "planned", "Not run": "planned" };
+export const STATES = { "Qualification open": "in-development", Accepted: "done", Passes: "done", "In use": "done", "Passes, two not run": "in-development", "First figures": "in-development", Open: "planned", "Not run": "planned" };
 export const cls = (s) => STATES[s] ?? s.toLowerCase().replace(/ /g, "-");
 export const chip = (s) => `<span class="chip ${cls(s)}">${esc(s)}</span>`;
 const ARCH = { storage: "Seed and branches", capture: "Write capture", correctness: "Verdicts", tradeoffs: "Measurement" };
@@ -32,7 +32,7 @@ export const features = () => {
     body: `<section class="hero lite"><canvas data-pixels="steps" data-steps="${all.map((s) => cls(S[s].status) === "planned" ? "p" : "i").join("")}" aria-hidden="true"></canvas><div class="wrap">
   <div class="say"><p class="tag">Features and progress</p><h1>Seven steps, each with its real status.</h1>
     <p class="lead">TynBase is in early development and not ready for use. This page shows what each step adds, what was tested and what is still open.</p>
-    <div class="acts"><a class="btn main" href="#steps">See every step</a><a class="btn" href="{{root}}#example-report">See the example report</a></div></div>
+    <div class="acts"><a class="btn main" href="#steps">See every step</a><a class="btn" href="{{root}}research/#measurements">Scope and samples</a></div></div>
   <figure class="app board"><figcaption class="hd"><b>Progress</b><span class="dim">S000 to S006, ${updated}</span></figcaption>${progress(S)}</figure>
 </div></section>
 <div class="withnav">${edge([...f.groups.map((g) => [g.id, SHORT[g.id]]), ["steps", "All steps"]], "Steps on this page")}
@@ -42,7 +42,7 @@ export const features = () => {
   <ol class="stands">${f.stands.map((v) => `<li><h3>${esc(v.level)}</h3><p>${esc(v.text)}</p><p>${v.links.map(([t, u]) => `<a href="${u.replace("{{doc}}", DOC)}">${esc(t)}</a>`).join("<br>")}</p></li>`).join("")}</ol>
 </div></section>
 <section class="sec wrap" id="steps" aria-labelledby="road-h">
-  ${head("Every step", "road-h", "What ran, and what is still due.", `From the test results of ${updated}.`)}
+  ${head("Every step", "road-h", "What ran, and what is still due.", `Updated ${updated}. December observations are retained for context.`)}
   <div class="steplist">${all.map(step).join("\n      ")}</div>
 </section>
 </div>

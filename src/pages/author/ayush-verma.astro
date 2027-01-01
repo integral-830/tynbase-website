@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import { name, role, person, github } from "../../publication.mjs";
+import { posts, when } from "../../content.mjs";
+import { esc } from "../../site.mjs";
+const articles = posts(false).filter(p => p.author === name);
+const body = `<section class="hero lite"><div class="wrap"><p class="tag">Author</p><h1>${name}</h1>
+<p class="lead">${esc(role)}</p>
+<p class="lead">I’m building TynBase, an open-source project for checking the database changes an automated task commits. My background is in Electronics and Communication Engineering at IIIT Manipur. TynBase is unincorporated and in active development.</p>
+<div class="acts"><a class="btn" href="${github}">GitHub</a><a class="btn" href="mailto:andy.ayushverma@gmail.com">Contact Ayush</a></div></div></section>
+<section class="wrap sec"><h2>Engineering articles</h2><p class="lead">We use automated tools for drafting and checks. We credit the people who contributed code in the linked project history. The research reports separate observed measurements from project decisions.</p>
+<ol class="archive">${articles.map(p => `<li><time datetime="${p.date}">${when(p.date)}</time><a href="{{root}}blog/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ol></section>`;
+---
+<Base here="blog" title="Ayush Verma | Founder & Lead Engineer, TynBase" description="Ayush Verma’s engineering articles on PostgreSQL branches, committed writes and database experiments." schema={person} body={body} />

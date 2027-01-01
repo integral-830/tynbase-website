@@ -1,6 +1,8 @@
 ---
 title: "What does it mean to branch a database?"
-status: queued
+status: published
+date: 2027-01-01
+author: Ayush Verma
 category: Research Notes
 summary: "Neon, DBLab and TynBase all talk about branches. Compare where a branch starts, what a developer can do with it and what survives it."
 tags: [PostgreSQL, Branching]
@@ -89,7 +91,10 @@ A branch also raises a data access question independent of the storage technolog
 Write down the starting point, the operations the branch must support and what a reviewer needs after deletion. If the answer ends with a working preview, concentrate on the branch workflow. If it ends with a claim about past writes, design the observation and its lifetime alongside the copy.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Where this leaves the experiment
+
+The [branch measurements](/research/#measurements) compare neither Neon nor DBLab. A different starting image, endpoint or storage system would change the question. The external descriptions below concern documented workflows only.
 
 ## Sources
 
@@ -99,6 +104,6 @@ Write down the starting point, the operations the branch must support and what a
 - [How TynBase prepares a seed](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/seed.md)
 - [Creating and removing trial clones](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-cell/src/zfs.rs)
 - [Saving a query result as a table](https://www.postgresql.org/docs/18/sql-createtableas.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [Combining query results with EXCEPT](https://www.postgresql.org/docs/18/queries-union.html)

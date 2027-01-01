@@ -1,6 +1,8 @@
 ---
 title: "How to test a database checker"
-status: queued
+status: published
+date: 2027-01-01
+author: Ayush Verma
 category: Development Journal
 summary: "Make a plausible checker miss a restored write, then build an independent observation that exposes the mistake."
 tags: [PostgreSQL, Testing]
@@ -96,7 +98,10 @@ An audit can affect the workload too. The TynBase test guide describes a counter
 Start with a transaction that changes a primary key. Before writing any SQL, decide whether your write rule covers the old identifier, the new identifier or both. Write an expected set and choose an observation that can see both sides. If the team cannot agree on an expectation, the test has already found a gap in the specification.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Where this leaves the experiment
+
+A checker can reject a correct implementation, too. We [counted an application trigger as a capture trigger](the-extra-trigger.md). Replaying the same fixture against another method helped locate the mistake in the expectation they shared.
 
 ## Sources
 
@@ -106,7 +111,7 @@ Start with a transaction that changes a primary key. Before writing any SQL, dec
 - [PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
 - [PostgreSQL trigger functions](https://www.postgresql.org/docs/18/plpgsql-trigger.html)
 - [Combining query results with EXCEPT](https://www.postgresql.org/docs/18/queries-union.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [Rolling back to a savepoint](https://www.postgresql.org/docs/18/sql-rollback-to.html)
 - [Comparing values that may be null](https://www.postgresql.org/docs/18/functions-comparison.html)

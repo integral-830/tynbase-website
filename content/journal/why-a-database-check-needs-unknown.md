@@ -1,7 +1,9 @@
 ---
 title: "Why a database check needs UNKNOWN"
 status: published
+updated: 2027-01-01
 date: 2026-12-30
+author: Ayush Verma
 category: Architecture Decisions
 summary: "A clean final table can accompany an incomplete record of writes. How should a checker answer when it cannot reconstruct the attempt?"
 tags: [PostgreSQL, Testing]
@@ -90,7 +92,10 @@ Write expected answers for three reports before implementing a checker. Give one
 The public test fixtures describe expected behavior. The capture and reduction checks cover a narrower set of cases. An expected UNKNOWN in a fixture should never be read as a claim that the current tool handles that situation end to end.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Update · 1 January 2027
+
+An expected UNKNOWN in a fixture can be a successful check. A missing record in a real attempt leaves the question unanswered. The distinction matters when reading the [January results](/research/#measurements), where a matching fixture and an inconclusive run coexist.
 
 ## Sources
 
@@ -100,6 +105,6 @@ The public test fixtures describe expected behavior. The capture and reduction c
 - [Expected outcome for K20](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k20.json)
 - [PostgreSQL aggregate functions](https://www.postgresql.org/docs/18/functions-aggregate.html)
 - [Prepared transactions](https://www.postgresql.org/docs/18/sql-prepare-transaction.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL conditional expressions](https://www.postgresql.org/docs/18/functions-conditional.html)

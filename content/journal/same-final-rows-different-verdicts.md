@@ -1,7 +1,9 @@
 ---
 title: "Same final rows, different story"
 status: published
+updated: 2027-01-01
 date: 2026-12-30
+author: Ayush Verma
 category: Architecture Decisions
 summary: "An UPDATE can put a value back. A savepoint can undo the write. A final diff makes those two transactions look alike."
 tags: [PostgreSQL, Transactions]
@@ -101,7 +103,7 @@ The distinction also runs in the other direction. A patch might stay within its 
 
 TynBase records this distinction in its public test cases. K02 describes a single transaction that restores an extra value. The expected rule rejects it. K06 discards the extra update at a savepoint. K07 abandons a transaction and completes the requested work in a separate transaction. The latter two satisfy the test rule.
 
-There is a useful check on the example. Replace §count(DISTINCT id)§ with §count(*)§. The write-and-restore pass should now stand apart by two entries instead of one. That difference is the reason to say what a report counts. An event count tells you how much activity the trigger observed. A set of identifiers tells you how many distinct switches were involved. Neither number tells you which settings enabled the feature.
+There is a useful check on the example. Replace `count(DISTINCT id)` with `count(*)`. The write-and-restore pass should now stand apart by two entries instead of one. That difference is the reason to say what a report counts. An event count tells you how much activity the trigger observed. A set of identifiers tells you how many distinct switches were involved. Neither number tells you which settings enabled the feature.
 
 If the rule applies to particular switches, keep the identifiers themselves. Two sets of equal size can refer to entirely different switches.
 
@@ -116,7 +118,10 @@ The outer rollback matters too. None of the three demonstrations commits its wor
 Suppose the audit query gives you an empty set. Did the transaction write nothing, or did some of the record go missing? The two explanations demand different decisions. Before treating the set as permission to proceed, a checker needs a way to say that it cannot tell.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Update · 1 January 2027
+
+The final ROLLBACK in the example keeps the demonstration disposable. We inspect the rows inside the transaction. In the committed K02 fixture, order 8 really did receive a write. In the savepoint case the reverted operation never enters the committed set. The [project motivation](why-check-an-agent.md) explains why that changes the release decision.
 
 ## Sources
 
@@ -127,7 +132,7 @@ Suppose the audit query gives you an empty set. Did the transaction write nothin
 - [PostgreSQL transactions and visibility](https://www.postgresql.org/docs/18/tutorial-transactions.html)
 - [Rolling back to a savepoint](https://www.postgresql.org/docs/18/sql-rollback-to.html)
 - [PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL trigger functions](https://www.postgresql.org/docs/18/plpgsql-trigger.html)
 - [Temporary tables](https://www.postgresql.org/docs/18/sql-createtable.html)

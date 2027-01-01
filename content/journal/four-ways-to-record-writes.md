@@ -1,7 +1,9 @@
 ---
 title: "Four ways to record what a transaction wrote"
 status: published
+updated: 2027-01-01
 date: 2027-01-01
+author: Ayush Verma
 category: Research Notes
 summary: "Compare log capture and three trigger ledgers by asking what survives a repeated update, what needs a lookup and what can affect the statement."
 tags: [PostgreSQL, Triggers]
@@ -96,7 +98,10 @@ Repeat the SQL example with a rollback instead of a commit. Check both the count
 The published comparison establishes behavior on specific cases. Choosing a recorder for a workload still requires checking its semantics and completing the measurements. No winning method follows from the event counts in this example.
 
 > [!NOTE] Project status
-> TynBase is in early development and is not ready for use. The speed comparison is unfinished. Test code applies the rules. The tool does not issue PASS or FAIL yet.
+
+## Update · 1 January 2027
+
+Case N21 exposed two routes to the same test verdict. The log, key and append methods recorded a forbidden write. The summary ledger encountered SQLSTATE 21000 and the statement rolled back. The fixture scored all four FAIL. Only the first three supplied the write history. The summary design is experimental and nested triggers can upset its first and last images.
 
 ## Sources
 
@@ -106,7 +111,7 @@ The published comparison establishes behavior on specific cases. Choosing a reco
 - [PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
 - [Logical decoding and slots](https://www.postgresql.org/docs/18/logicaldecoding-explanation.html)
 - [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
-- [Project status and scope](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [What the public checks cover](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL trigger functions](https://www.postgresql.org/docs/18/plpgsql-trigger.html)
 - [PostgreSQL query ordering](https://www.postgresql.org/docs/18/queries-order.html)
