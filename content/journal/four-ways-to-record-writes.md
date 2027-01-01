@@ -1,6 +1,7 @@
 ---
 title: "Four ways to record what a transaction wrote"
-status: queued
+status: published
+date: 2027-01-01
 category: Research Notes
 summary: "Compare log capture and three trigger ledgers by asking what survives a repeated update, what needs a lookup and what can affect the statement."
 tags: [PostgreSQL, Triggers]
