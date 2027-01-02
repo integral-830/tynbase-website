@@ -5,6 +5,12 @@ import { spring as physics } from "motion";
 if (document.prerendering) await new Promise((go) => document.addEventListener("prerenderingchange", go, { once: true }));
 export const $ = (id) => document.getElementById(id);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+export function element(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  node.append(...children);
+  return node;
+}
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // How far the page has moved past the homepage picture, from 0 to 1.
 export const flow = { p: 0 };

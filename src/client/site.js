@@ -1,20 +1,20 @@
 // Every page is complete and readable without this file. It adds the replay, the filters and the menus.
 import * as tynReport from "./report.js";
-import { $, calm, spring } from "./env.js";
+import { $, calm, spring, element } from "./env.js";
 {
   // --- the report screen: replays a known case, one statement at a time ---
   if ($("a-data")) {
     const R = tynReport, RUNS = JSON.parse($("a-data").textContent), S = { r: null, i: 0, gap: false, timer: 0, seen: {} };
     const items = [...$("a-runs").children].map((li) => {
       const a = li.firstElementChild, b = document.createElement("button");
-      b.type = "button"; b.innerHTML = a.innerHTML; b.dataset.n = a.dataset.n; a.replaceWith(b); return { li, b };
+      b.type = "button"; b.append(...a.childNodes); b.dataset.n = a.dataset.n; a.replaceWith(b); return { li, b };
     });
     const put = (id, [text, cls]) => { $(id).textContent = text; $(id).className = cls; };
     const draw = (say) => {
-      const { r, i } = S, v = R.view(r, i, S.gap), was = $("a-big").textContent;
-      $("a-rows").innerHTML = v.rows; $("a-log").innerHTML = v.log; $("a-track").innerHTML = v.track; $("a-cnt").textContent = v.count;
+      const { r, i } = S, v = R.view(r, i, S.gap, element), was = $("a-big").textContent;
+      $("a-rows").replaceChildren(...v.rows); $("a-log").replaceChildren(...v.log); $("a-track").replaceChildren(...v.track); $("a-cnt").textContent = v.count;
       for (const c of $("a-rows").querySelectorAll(".cell")) { const [k] = c.dataset.key.split("|"); if (S.seen[k] !== undefined && S.seen[k] !== c.dataset.key) c.classList.add("fl"); S.seen[k] = c.dataset.key; }
-      $("a-emp").hidden = !!v.log; $("a-emp").textContent = v.end ? "Nothing was written." : "Nothing written yet.";
+      $("a-emp").hidden = v.log.length > 0; $("a-emp").textContent = v.end ? "Nothing was written." : "Nothing written yet.";
       [...$("a-sql").children].forEach((l, n) => l.classList.toggle("on", n === v.line));
       const on = $("a-sql").querySelector(".on"); if (on) $("a-sql").scrollTop = Math.max(0, on.offsetTop - $("a-sql").offsetTop - 90);
       const word = v.verdict || (i ? "Running" : "Ready");
@@ -34,9 +34,9 @@ import { $, calm, spring } from "./env.js";
     const load = (n, play) => {
       stop(); const r = (S.r = RUNS[n]); r.steps ||= R.trace(r); whole(); S.seen = {}; S.i = r.steps.length;
       for (const { b } of items) +b.dataset.n === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current");
-      $("a-pick").value = n; $("a-sql").innerHTML = R.sql(r); $("a-branch").textContent = "run_" + r.id.toLowerCase();
+      $("a-pick").value = n; $("a-sql").replaceChildren(...R.sql(r, element)); $("a-branch").textContent = "run_" + r.id.toLowerCase();
       $("a-pol").querySelector("code").textContent = `id in (${r.allowed.join(", ")})`; $("a-allow").textContent = r.allowed.map((k) => "order " + k).join(", ");
-      $("a-src").href = r.url; $("a-src").textContent = `Open ${r.id} on GitHub`;
+      $("a-src").href = R.caseUrl(r.id); $("a-src").textContent = `Open ${r.id} on GitHub`;
       if (play) { S.i = 0; go(); } else draw();
     };
     for (const { b } of items) b.addEventListener("click", () => load(+b.dataset.n, true));

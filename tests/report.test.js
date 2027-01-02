@@ -54,6 +54,31 @@ test("the branch timeline runs in order and uses the real answers of its cases",
   const { events, chapters } = json("g-data");
   assert.equal(chapters.length, 6);
   events.forEach((e, i) => assert.ok(!i || e.t >= events[i - 1].t, e.title));
-  for (const [title, id] of [["K01 passes", "K01"], ["K03 fails", "K03"], ["K07 passes", "K07"], ["K15 can’t", "K15"]]) assert.ok(events.find((e) => e.title.startsWith(title)).html.includes(`>${cases[id].runs[0].verdict}<`), id);
+  for (const [title, id] of [["K01 passes", "K01"], ["K03 fails", "K03"], ["K07 passes", "K07"], ["K15 can’t", "K15"]]) {
+    const i = events.findIndex((e) => e.title.startsWith(title));
+    const panel = page.split(`<template id="g-event-${i}">`)[1]?.split("</template>")[0];
+    assert.ok(panel?.includes(`>${cases[id].runs[0].verdict}<`), id);
+    assert.ok(!panel.includes("{{root}}"));
+  }
   assert.match(page, /K15 needs a later step/);
+});
+
+test("literal report data stays text in the static fallback", () => {
+  const r = structuredClone(runs.find((run) => run.id === "K02"));
+  r.rows[7][0] = "A & <B>";
+  const v = report.view(r, report.trace(r).length, false);
+  assert.ok(v.rows.includes("A &amp; &lt;B&gt;"));
+  assert.ok(!v.rows.includes("<B>"));
+  assert.match(report.sql({ sql: "-- A & <B>" }), /A &amp; &lt;B&gt;/);
+});
+
+test("case links are built only from the pinned repository and a case ID", () => {
+  for (const run of runs) {
+    assert.equal(Object.hasOwn(run, "url"), false);
+    const link = new URL(report.caseUrl(run.id));
+    assert.equal(link.origin, "https://github.com");
+    assert.match(link.pathname, /^\/tynbasedb\/tynbase\/blob\/[a-f0-9]{40}\/fixtures\/kcases\/k\d\d\.json$/);
+  }
+  for (const bad of ["", "K1", "K00/other", "https://example.org/", null])
+    assert.throws(() => report.caseUrl(bad), /Invalid case ID/);
 });
