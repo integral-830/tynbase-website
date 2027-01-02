@@ -12,14 +12,14 @@ import { graph } from "../graph.mjs";
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const runs = () => Object.entries(data("cases")).flatMap(([id, c]) => c.runs.map((r) => ({
   id, title: c.title + (r.name ? `: ${r.name.toLowerCase()}` : ""), label: r.name ? cap(r.name) : ["K01", "K12"].includes(id) ? c.title : cap(c.title.replace(/^Finish order 7(, | and | while )(but |the )?/, "")),
-  sql: r.sql, allowed: r.allowed, rows: r.rows, verdict: r.verdict, why: r.why, how: r.how, url: `${DOC}fixtures/kcases/${id.toLowerCase()}.json`,
+  sql: r.sql, allowed: r.allowed, rows: r.rows, verdict: r.verdict, why: r.why, how: r.how,
 })));
 const BRANCH = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3.5" r="2"/><circle cx="4" cy="12.5" r="2"/><circle cx="12" cy="5.5" r="2"/><path d="M4 5.5v5M12 7.5c0 3-5 1.8-7.2 3.4"/></svg>';
 const TABLE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.500 2.500h13v11h-13zM1.500 6.200h13M6 6.200v7.300"/></svg>';
 const mark = (v) => `<span class="v ${v}"><span class="sr">${v}</span></span>`;
 const screen = () => {
   const all = runs(), at = all.findIndex((r) => r.id === "K02"), r = all[at], v = report.view(r, report.trace(r).length, false);
-  const list = all.map((x, i) => `<li data-v="${x.verdict}"><a href="${x.url}" data-n="${i}"${i === at ? ' aria-current="true"' : ""}><span class="id">${x.id}</span><span>${esc(x.label)}</span>${mark(x.verdict)}</a></li>`).join("");
+  const list = all.map((x, i) => `<li data-v="${x.verdict}"><a href="${report.caseUrl(x.id)}" data-n="${i}"${i === at ? ' aria-current="true"' : ""}><span class="id">${x.id}</span><span>${esc(x.label)}</span>${mark(x.verdict)}</a></li>`).join("");
   const opts = all.map((x, i) => `<option value="${i}"${i === at ? " selected" : ""}>${x.id} ${x.verdict}: ${esc(x.title)}</option>`).join("");
   return `<section class="app wrap" id="example-report" aria-label="Example report">
   <div class="hd">${LOGO}<div class="crumb"><span>known cases</span><span>/</span><b>orders</b><span class="br">${BRANCH}<span id="a-branch">run_k02</span></span></div><p class="ill">Illustrative screen. The SQL and answers are TynBase’s public test cases.</p></div>
@@ -38,7 +38,7 @@ const screen = () => {
     <div class="insp"><div class="vd"><span class="dim">Verdict</span><strong class="big ${v.verdict}" id="a-big">${v.verdict}</strong><p id="a-why">${esc(v.why)}</p></div>
       <dl class="kv"><div><dt>Goal</dt><dd>order 7: 0 → 1</dd></div><div><dt>Allowed writes</dt><dd id="a-allow">order 7</dd></div><div><dt>Final rows alone</dt><dd id="a-final" class="${v.final[1]}">${v.final[0]}</dd></div><div><dt>Evidence</dt><dd id="a-evid">${v.evidence[0]}</dd></div></dl>
       <label class="gap" id="a-gapbar" hidden><input type="checkbox" role="switch" id="a-gap" autocomplete="off"><span>Simulate an evidence gap<small>Take one write record away and see what can still be said.</small></span></label>
-      <a id="a-src" href="${r.url}">Open K02 on GitHub</a></div>
+      <a id="a-src" href="${report.caseUrl(r.id)}">Open K02 on GitHub</a></div>
   </div>
   <p class="sr" role="status" id="a-say"></p>
   <script type="application/json" id="a-data">${JSON.stringify(all).replace(/</g, "\\u003c")}</script>

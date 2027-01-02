@@ -14,7 +14,7 @@ test("the public site holds no draft or open note", () => {
   const hidden = posts(true, REAL).filter(p => p.status !== "published");
   // dist is what gets published. dist-sample is the public build of the sample, so it has drafts to leave out.
   for (const d of ["dist", "dist-sample"]) {
-    for (const [f, h] of pages(d)) assert.doesNotMatch(h.replace(/<(script|style|code)[\s\S]*?<\/\1>/g, ""), /class="todo"|chip draft|\[\[[A-Za-z]|prototype/i, `${d}/${f}`);
+    for (const [f, h] of pages(d)) assert.doesNotMatch(h.replace(/<(script|style|code)\b[\s\S]*?<\/\1>/gi, " "), /class="todo"|chip draft|\[\[[A-Za-z]|prototype/i, `${d}/${f}`);
     for (const p of d === "dist" ? [...drafts, ...hidden] : drafts) {
       assert.ok(!existsSync(join(root, d, "blog", p.slug)), p.slug);
       for (const f of readdirSync(join(root, d), { recursive: true }).filter((f) => /\.(html|xml|json)$/.test(f))) assert.ok(!readFileSync(join(root, d, f), "utf8").includes(p.slug), `${d}/${f} names the draft ${p.slug}`);
@@ -139,4 +139,10 @@ test("a mistake in a post stops the build with a clear message", () => {
 test("every diagram in a post can be drawn", async () => {
   const mermaid = (await import("mermaid")).default;
   for (const all of [posts(true), posts(true, REAL)]) for (const p of all) for (const d of render(p.body, { where: p.slug, file: p.file, posts: all.map((q) => q.slug) }).diagrams) await mermaid.parse(d).catch((e) => assert.fail(`${p.slug}: ${e.message}`));
+});
+
+test("heading anchors decode a literal entity only once", () => {
+  const h = md("## Literal `&lt;`");
+  assert.match(h, /id="literal-lt"/);
+  assert.match(h, /aria-label="Link to Literal &amp;lt;"/);
 });

@@ -14,7 +14,7 @@ if (box) {
   const open = (i, say) => {
     if (i === S.sel) return; S.sel = i;
     nodes.forEach((g) => { const on = +g.dataset.i === i; g.classList.toggle("on", on); g.setAttribute("tabindex", on ? 0 : -1); });
-    const p = $("g-panel"); p.innerHTML = E[i].html.replaceAll("{{root}}", document.documentElement.dataset.root || ""); p.scrollTop = 0;
+    const p = $("g-panel"); p.replaceChildren($(`g-event-${i}`).content.cloneNode(true)); p.scrollTop = 0;
     spring(p.children, { opacity: [0, 1], y: [8, 0] }, { gap: 0.03 }); spring(p.querySelectorAll(".ck li"), { opacity: [0, 1], x: [-10, 0] }, { gap: 0.08, wait: 0.06 });
     $("g-cnt").textContent = `${i + 1} of ${E.length}`; $("g-prev").disabled = !i; $("g-next").disabled = i === E.length - 1;
     chapter(E[i].c); if (say) $("g-say").textContent = E[i].title;

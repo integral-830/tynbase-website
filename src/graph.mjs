@@ -103,5 +103,6 @@ export const graph = () => `<div class="gpin"><div class="app gx" id="g" data-en
     <div class="play" id="g-keys" hidden><button class="bt" type="button" id="g-prev" aria-label="Previous event">←</button><button class="bt" type="button" id="g-next" aria-label="Next event">→</button><span class="cells" aria-hidden="true"><i id="g-bar"></i></span><span class="cnt" id="g-cnt"></span><a class="bt" id="g-skip" href="#system">Skip</a></div>
   </div>
   <p class="sr" role="status" id="g-say"></p>
-  <script type="application/json" id="g-data">${JSON.stringify({ events: EVENTS.map((e) => ({ t: e.t, l: e.l, c: part(e), title: e.title, html: detail(e) })), chapters: CHAPTERS.map(({ a, b, e, l }) => ({ a, b, e, l })) }).replace(/</g, "\\u003c")}</script>
+  ${EVENTS.map((e, i) => `<template id="g-event-${i}">${detail(e)}</template>`).join("")}
+  <script type="application/json" id="g-data">${JSON.stringify({ events: EVENTS.map((e) => ({ t: e.t, l: e.l, c: part(e), title: e.title })), chapters: CHAPTERS.map(({ a, b, e, l }) => ({ a, b, e, l })) }).replace(/</g, "\\u003c")}</script>
 </div></div>`;

@@ -1,6 +1,6 @@
 // The architecture page: plays the drawing of one trial, folds a log into rows, and walks through the verdict rules.
 // Every picture is a function of the time t, so any step can be shown at once, forwards or backwards.
-import { $, $$, calm } from "./env.js";
+import { $, $$, calm, element as el } from "./env.js";
 const ease = (p) => p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p);
 const seen = (el, on, off, margin = "0px") => new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), { threshold: 0.3, rootMargin: margin }).observe(el);
 
@@ -58,19 +58,32 @@ if (map) {
 const fold = $("fold");
 if (fold) {
   const DATA = JSON.parse($("fold-data").textContent), rec = $("fold-rec"), body = $("fold-rows"), range = $("fold-at"), said = $("fold-said"); let c = 0, i = 0, timer = 0;
-  const cell = (v, was) => `<td${was !== undefined && was !== v ? ' class="fl"' : ""}>${v}</td>`;
+  const cell = (v, was) => el("td", was !== undefined && was !== v ? { class: "fl" } : {}, v);
   const show = () => {
     const d = DATA[c], keys = {}; let before = {};
     d.f.slice(0, i).forEach((f, n) => { if (n === i - 1) before = structuredClone(keys); for (const [k, a, z] of f[2] || []) (keys[k] ||= [a, z])[1] = z; });
     [...rec.children].forEach((l, n) => { l.classList.toggle("on", n === i - 1); l.classList.toggle("todo", n >= i); });
     const ks = Object.keys(keys).sort((a, b) => a - b), end = i === d.f.length;
-    body.innerHTML = ks.length ? ks.map((k) => { const [a, z] = keys[k], b = before[k]; return `<tr${b ? "" : ' class="new"'}><th scope="row">order ${k}</th>${cell(a, b?.[0])}${cell(z, b?.[1])}<td>${end ? a === z ? '<span class="same">touched, put back</span>' : '<span class="diff">changed</span>' : ""}</td></tr>`; }).join("") : '<tr><td colspan="4" class="none">No row touched yet</td></tr>';
+    const rows = ks.map((k) => {
+      const [a, z] = keys[k], b = before[k];
+      const result = a === z ? el("span", { class: "same" }, "touched, put back") : el("span", { class: "diff" }, "changed");
+      return el("tr", b ? {} : { class: "new" }, el("th", { scope: "row" }, "order " + k),
+        cell(a, b?.[0]), cell(z, b?.[1]), el("td", {}, end ? result : ""));
+    });
+    if (!rows.length) rows.push(el("tr", {}, el("td", { colspan: 4, class: "none" }, "No row touched yet")));
+    body.replaceChildren(...rows);
     range.max = d.f.length; range.value = i; range.setAttribute("aria-valuetext", i ? `Record ${i} of ${d.f.length}: ${d.f[i - 1][0]}` : "Before the first record"); $("fold-cnt").textContent = `${i} of ${d.f.length}`;
     $("fold-play").textContent = timer ? "Pause" : end ? "Replay" : "Play";
   };
   const stop = () => { clearInterval(timer); timer = 0; };
   const play = () => { stop(); if (i >= DATA[c].f.length) i = 0; timer = setInterval(() => { i++; if (i >= DATA[c].f.length) stop(); show(); }, 900); show(); };
-  const load = (n, go) => { stop(); c = n; $("fold-note").textContent = DATA[n].n; rec.innerHTML = DATA[n].f.map(([a, b, , k]) => `<li class="${k || ""}"><b>${a}</b><span>${b}</span></li>`).join(""); i = DATA[n].f.length; if (go && !calm) { i = 0; play(); } else show(); };
+  const load = (n, go) => {
+    stop(); c = n; $("fold-note").textContent = DATA[n].n;
+    rec.replaceChildren(...DATA[n].f.map(([a, b, , k]) =>
+      el("li", { class: k || "" }, el("b", {}, a), el("span", {}, b))));
+    i = DATA[n].f.length;
+    if (go && !calm) { i = 0; play(); } else show();
+  };
   fold.querySelector("fieldset").addEventListener("change", (e) => { load(+e.target.value, true); if (calm) said.textContent = DATA[c].n; });
   range.addEventListener("input", () => { stop(); i = +range.value; show(); });
   $("fold-play").addEventListener("click", () => timer ? (stop(), show()) : play());
@@ -86,7 +99,8 @@ if (rules) {
     clearInterval(timer); const at = +b.dataset.r; let k = play && !calm ? -1 : at;
     chips.forEach((x) => x.setAttribute("aria-pressed", x === b));
     const paint = () => { rows.forEach((r, i) => { r.classList.toggle("past", i < k || (i === k && k < at)); r.classList.toggle("hit", i === at && k >= at); r.classList.toggle("at", i === k); }); out.classList.toggle("wait", k < at); };
-    out.innerHTML = `<p class="mono">${b.dataset.k}</p><p><b>${b.dataset.t}</b></p><p class="dim">${b.dataset.w}</p>`; out.className = "rout " + b.dataset.v; paint();
+    out.replaceChildren(el("p", { class: "mono" }, b.dataset.k), el("p", {}, el("b", {}, b.dataset.t)), el("p", { class: "dim" }, b.dataset.w));
+    out.className = "rout " + b.dataset.v; paint();
     if (k < at) timer = setInterval(() => { k++; paint(); if (k >= at) clearInterval(timer); }, 190);
   };
   rules.addEventListener("click", (e) => { const b = e.target.closest(".rc button"); if (b) pick(b, true); });
