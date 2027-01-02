@@ -91,8 +91,8 @@ The six pairs above illustrate ordering. Our [delay experiment](when-a-delay-goe
 ## Sources
 
 - [NIST on paired observations](https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm)
-- [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
+- [Test rules, cases and independent checks](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
 - [Generating a series in SQL](https://www.postgresql.org/docs/18/functions-srf.html)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
 - [NIST on randomized block designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm)
 - [NIST on confidence intervals](https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm)

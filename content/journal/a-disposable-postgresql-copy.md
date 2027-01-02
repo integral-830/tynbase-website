@@ -88,11 +88,11 @@ On 1 January we recorded 200 fresh starts, timing all the way to a verified cont
 
 ## Sources
 
-- [How TynBase prepares a seed](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/seed.md)
-- [Creating and removing trial clones](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-cell/src/zfs.rs)
+- [How TynBase prepares a seed](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/seed.md)
+- [Creating and removing trial clones](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-cell/src/zfs.rs)
 - [OpenZFS snapshots and clones](https://openzfs.github.io/openzfs-docs/man/v2.4/7/zfsconcepts.7.html)
 - [Saving a query result as a table](https://www.postgresql.org/docs/18/sql-createtableas.html)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [Temporary tables](https://www.postgresql.org/docs/18/sql-createtable.html)
 - [Generating a series in SQL](https://www.postgresql.org/docs/18/functions-srf.html)

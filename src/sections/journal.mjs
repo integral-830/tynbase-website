@@ -34,7 +34,7 @@ export const journal = (drafts) => {
       <h3${vt("name", p)}><a href="{{root}}blog/${p.slug}/">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p>${tags(p)}</div></li>`).join("\n    ")}</ol>
   <p class="sr" role="status" id="feed-said"></p>`
     : `<div class="empty"><div><h3>The first entries are being written.</h3><p>Until then, the work itself is public.</p></div>
-    <ul class="doors"><li><a href="https://github.com/integral-830/tynbase/commits/main/"><h3>Commits</h3><p>Every change to the test data, the cases and the checker.</p></a></li><li><a href="{{root}}#example-report"><h3>Example report</h3><p>Twenty public cases, replayed write by write.</p></a></li></ul></div>`}
+    <ul class="doors"><li><a href="https://github.com/tynbasedb/tynbase/commits/main/"><h3>Commits</h3><p>Every change to the test data, the cases and the checker.</p></a></li><li><a href="{{root}}#example-report"><h3>Example report</h3><p>Twenty public cases, replayed write by write.</p></a></li></ul></div>`}
 </section>
 <section class="sec wrap" id="series"><h2>Engineering series</h2>
   <details class="experiment"><summary>Development timeline · December 2026 to January 2027</summary>

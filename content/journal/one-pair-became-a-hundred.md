@@ -39,7 +39,7 @@ A large schedule can increase storage pressure. That is a plausible mechanism. I
 
 ## What changed in the repeat
 
-The [runner correction](https://github.com/integral-830/tynbase/commit/01c5d9686ff406c6810e5ec242d9128ab9a27388) honored the rehearsal count and distinguished reader limits from generic failures. The next schedule contained one group for each seal workload. All four capture methods completed the single-branch group. On wide rows, the log reader and all three ledgers recorded explicit limits. Those refusals describe the new run. They cannot diagnose the old one retroactively.
+The [runner correction](https://github.com/tynbasedb/tynbase/commit/01c5d9686ff406c6810e5ec242d9128ab9a27388) honored the rehearsal count and distinguished reader limits from generic failures. The next schedule contained one group for each seal workload. All four capture methods completed the single-branch group. On wide rows, the log reader and all three ledgers recorded explicit limits. Those refusals describe the new run. They cannot diagnose the old one retroactively.
 
 The join rejected the short sample count as expected. We kept that outcome. A rehearsal that establishes whether the code can stop and explain a refusal cannot establish which method is faster.
 

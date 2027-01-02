@@ -97,13 +97,13 @@ Our [component samples](/research/#measurements) separate repeated writes to the
 
 ## Sources
 
-- [Decoded messages and reduction contract](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/lib.rs)
-- [How the reducer tracks each touched key](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/reduce.rs)
-- [Expected outcome for K06](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k06.json)
-- [Expected outcome for K07](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k07.json)
+- [Decoded messages and reduction contract](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/lib.rs)
+- [How the reducer tracks each touched key](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/reduce.rs)
+- [Expected outcome for K06](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k06.json)
+- [Expected outcome for K07](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k07.json)
 - [Rolling back to a savepoint](https://www.postgresql.org/docs/18/sql-rollback-to.html)
 - [Comparing values that may be null](https://www.postgresql.org/docs/18/functions-comparison.html)
 - [Transaction callbacks and rollbacks](https://www.postgresql.org/docs/18/logicaldecoding-output-plugin.html)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL aggregate functions](https://www.postgresql.org/docs/18/functions-aggregate.html)

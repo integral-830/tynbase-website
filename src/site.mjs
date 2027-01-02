@@ -1,5 +1,5 @@
 // Addresses, icons, menus and other parts that every page shares.
-export const GH = "https://github.com/integral-830/tynbase";
+export const GH = "https://github.com/tynbasedb/tynbase";
 // The documentation is on a branch, not on main yet, so every link to it names the exact revision it was read at.
 export const REV = "c83987647a58e3911f46426564816456996f5d1d";
 export const DOC = `${GH}/blob/${REV}/`;

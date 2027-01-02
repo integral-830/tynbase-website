@@ -26,7 +26,7 @@ Removing the effects of application triggers from the history would have introdu
 
 ## Replay the failure before counting the fix
 
-The correction at [2e9b244](https://github.com/integral-830/tynbase/commit/2e9b244a2351c9d57b20973f097355b10ff03ae6) narrowed the expectation to capture triggers. We repeated the full check at `799f01b` with unchanged product code. The three controls matched. The [December record](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md) reports 97 matches, 19 unmeasured items, two comparisons not run and one deferred.
+The correction at [2e9b244](https://github.com/tynbasedb/tynbase/commit/2e9b244a2351c9d57b20973f097355b10ff03ae6) narrowed the expectation to capture triggers. We repeated the full check at `799f01b` with unchanged product code. The three controls matched. The [December record](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md) reports 97 matches, 19 unmeasured items, two comparisons not run and one deferred.
 
 That result answers the inventory question on the tested configuration. It says nothing about the cost of the triggers or how well they handle every possible application schema.
 

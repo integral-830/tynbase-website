@@ -90,15 +90,15 @@ The [January measurement record](/research/#measurements) supersedes the Decembe
 
 ## Sources
 
-- [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
-- [Decoded messages and reduction contract](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/lib.rs)
-- [How the reducer tracks each touched key](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/reduce.rs)
-- [Expected outcome for K02](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k02.json)
-- [Expected outcome for K18](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k18.json)
+- [Test rules, cases and independent checks](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
+- [Decoded messages and reduction contract](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/lib.rs)
+- [How the reducer tracks each touched key](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/crates/tyn-core/src/reduce.rs)
+- [Expected outcome for K02](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k02.json)
+- [Expected outcome for K18](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k18.json)
 - [Comparing values that may be null](https://www.postgresql.org/docs/18/functions-comparison.html)
 - [Combining query results with EXCEPT](https://www.postgresql.org/docs/18/queries-union.html)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL joins](https://www.postgresql.org/docs/18/queries-table-expressions.html)
 - [Scalar subqueries and nulls](https://www.postgresql.org/docs/18/sql-expressions.html)
 - [Primary keys and constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)

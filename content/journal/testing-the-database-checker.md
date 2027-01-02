@@ -105,13 +105,13 @@ A checker can reject a correct implementation, too. We [counted an application t
 
 ## Sources
 
-- [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
-- [Expected outcome for K02](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k02.json)
-- [Expected outcome for K06](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k06.json)
+- [Test rules, cases and independent checks](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
+- [Expected outcome for K02](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k02.json)
+- [Expected outcome for K06](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k06.json)
 - [PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
 - [PostgreSQL trigger functions](https://www.postgresql.org/docs/18/plpgsql-trigger.html)
 - [Combining query results with EXCEPT](https://www.postgresql.org/docs/18/queries-union.html)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [Rolling back to a savepoint](https://www.postgresql.org/docs/18/sql-rollback-to.html)
 - [Comparing values that may be null](https://www.postgresql.org/docs/18/functions-comparison.html)

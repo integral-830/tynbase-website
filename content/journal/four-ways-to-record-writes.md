@@ -105,13 +105,13 @@ Case N21 exposed two routes to the same test verdict. The log, key and append me
 
 ## Sources
 
-- [Typed key ledger design](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/bench/rivals/r2_trigger_ledger/README.md)
-- [Append ledger design](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/bench/rivals/r2_append_ledger/README.md)
-- [Summary ledger design](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/bench/rivals/r2_summary_ledger/README.md)
+- [Typed key ledger design](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/bench/rivals/r2_trigger_ledger/README.md)
+- [Append ledger design](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/bench/rivals/r2_append_ledger/README.md)
+- [Summary ledger design](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/bench/rivals/r2_summary_ledger/README.md)
 - [PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
 - [Logical decoding and slots](https://www.postgresql.org/docs/18/logicaldecoding-explanation.html)
-- [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Test rules, cases and independent checks](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL trigger functions](https://www.postgresql.org/docs/18/plpgsql-trigger.html)
 - [PostgreSQL query ordering](https://www.postgresql.org/docs/18/queries-order.html)

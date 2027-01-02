@@ -13,7 +13,7 @@ The lower end of the median latency ratio was 1.00523. We had asked the benchmar
 
 ## What counted as detection
 
-BM-00.b asks whether our harness can find a known slowdown. In the 1 January experiment at [2cd3af8](https://github.com/integral-830/tynbase/blob/2cd3af8f4341df36f350d231af02675c2afcb000/crates/tyn-bench/src/stats.rs), each run used ten pairs. Each side warmed up for 60 seconds and measured for 30 seconds at 500 requests per second in the P0 workload. An AWS i7i.xlarge ran the database and a separate c7i.xlarge generated load.
+BM-00.b asks whether our harness can find a known slowdown. In the 1 January experiment at [2cd3af8](https://github.com/tynbasedb/tynbase/blob/2cd3af8f4341df36f350d231af02675c2afcb000/crates/tyn-bench/src/stats.rs), each run used ten pairs. Each side warmed up for 60 seconds and measured for 30 seconds at 500 requests per second in the P0 workload. An AWS i7i.xlarge ran the database and a separate c7i.xlarge generated load.
 
 We needed the lower bound of at least one watched latency ratio to exceed its threshold. The direction is delayed side B divided by reference side A. The required margins are larger than zero because we want to distinguish an actionable change from a small difference.
 
@@ -27,7 +27,7 @@ The median clears equality but misses 1.01. Neither of the other intervals clear
 
 ## Correction to the December chronology
 
-The [December results](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md) report six detections in seven full runs. Our earlier site described the seventh as inconclusive. Checking the timestamps on 1 January put the inconclusive run first. It exceeded the skipped-request allowance. The next six detected the delay. That correction changes the order, not the total. Those sides lasted 30 seconds each. The separate equal-build calibration used 300 seconds per side.
+The [December results](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md) report six detections in seven full runs. Our earlier site described the seventh as inconclusive. Checking the timestamps on 1 January put the inconclusive run first. It exceeded the skipped-request allowance. The next six detected the delay. That correction changes the order, not the total. Those sides lasted 30 seconds each. The separate equal-build calibration used 300 seconds per side.
 
 ## Where the uncertainty came from
 

@@ -26,13 +26,18 @@ test("a journal without posts says so", () => {
   if (!posts(false, REAL).length) assert.match(readFileSync(join(root, "dist/blog/index.html"), "utf8"), /The first entries are being written/);
 });
 test("the site names no step, plan or number that the documentation doesn't have", () => {
+  let docsLinks = 0;
   for (const [f, h] of pages("dist")) {
     const text = h.replace(/<script[^>]*>[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<[^>]+>/g, " ");
     assert.doesNotMatch(text, /S0(0[7-9]|[1-9]\d)\b/, `${f}: a step after S006`);
     assert.doesNotMatch(text, /roadmap|sponsor|\$\d/i, f);
     assert.doesNotMatch(text, /ZFS (part|checks?)[^.]{0,40}(due|open)|Built, not run|491294b/i, `${f}: older than the results of 30 December`);
-    for (const [, u] of h.matchAll(/href="https:\/\/github\.com\/integral-830\/tynbase\/blob\/([^/]+)\/docs/g)) assert.match(u, /^[0-9a-f]{40}$/, `${f}: a link into docs has to name its revision`);
+    for (const [, u] of h.matchAll(/href="https:\/\/github\.com\/tynbasedb\/tynbase\/blob\/([^/]+)\/docs/g)) {
+      docsLinks++;
+      assert.match(u, /^[0-9a-f]{40}$/, `${f}: a link into docs has to name its revision`);
+    }
   }
+  assert.ok(docsLinks > 0, "expected pinned links to the database documentation");
 });
 test("every draft page is labelled and kept from search engines", () => {
   for (const p of posts(true).filter((p) => p.status === "draft")) {

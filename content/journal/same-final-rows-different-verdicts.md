@@ -125,14 +125,14 @@ The final ROLLBACK in the example keeps the demonstration disposable. We inspect
 
 ## Sources
 
-- [Expected outcome for K02](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k02.json)
-- [Expected outcome for K06](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k06.json)
-- [Expected outcome for K07](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k07.json)
-- [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
+- [Expected outcome for K02](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k02.json)
+- [Expected outcome for K06](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k06.json)
+- [Expected outcome for K07](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k07.json)
+- [Test rules, cases and independent checks](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
 - [PostgreSQL transactions and visibility](https://www.postgresql.org/docs/18/tutorial-transactions.html)
 - [Rolling back to a savepoint](https://www.postgresql.org/docs/18/sql-rollback-to.html)
 - [PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL trigger functions](https://www.postgresql.org/docs/18/plpgsql-trigger.html)
 - [Temporary tables](https://www.postgresql.org/docs/18/sql-createtable.html)

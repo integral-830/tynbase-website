@@ -2,11 +2,11 @@
 
 The source of the website of TynBase, which checks what an automated change really did to a PostgreSQL database.
 
-[![CI](https://github.com/integral-830/tynbase-website/actions/workflows/ci.yml/badge.svg)](https://github.com/integral-830/tynbase-website/actions/workflows/ci.yml)
+[![CI](https://github.com/tynbasedb/website/actions/workflows/ci.yml/badge.svg)](https://github.com/tynbasedb/website/actions/workflows/ci.yml)
 
 ![The start page of the site](docs/images/start.png)
 
-[TynBase](https://github.com/integral-830/tynbase) gives an automated change to a PostgreSQL database its own disposable copy, then checks the final rows and every row that a committed transaction touched. It is in early development and not ready for use: the tool does not give PASS or FAIL yet, and there is no release. S006 remains open. The [January notebook](https://integral-830.github.io/tynbase/research/#measurements) reports absolute measurements. The [December results](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md) say what was tested.
+[TynBase](https://github.com/tynbasedb/tynbase) gives an automated change to a PostgreSQL database its own disposable copy, then checks the final rows and every row that a committed transaction touched. It is in early development and not ready for use: the tool does not give PASS or FAIL yet, and there is no release. S006 remains open. The [January notebook](https://integral-830.github.io/tynbase/research/#measurements) reports absolute measurements. The [December results](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md) say what was tested.
 
 The site is at https://integral-830.github.io/tynbase/.
 

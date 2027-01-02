@@ -99,12 +99,12 @@ An expected UNKNOWN in a fixture can be a successful check. A missing record in 
 
 ## Sources
 
-- [Test rules, cases and independent checks](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
-- [Expected outcome for K16](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k16.json)
-- [Expected outcome for K17](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k17.json)
-- [Expected outcome for K20](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k20.json)
+- [Test rules, cases and independent checks](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/testing.md)
+- [Expected outcome for K16](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k16.json)
+- [Expected outcome for K17](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k17.json)
+- [Expected outcome for K20](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/fixtures/kcases/k20.json)
 - [PostgreSQL aggregate functions](https://www.postgresql.org/docs/18/functions-aggregate.html)
 - [Prepared transactions](https://www.postgresql.org/docs/18/sql-prepare-transaction.html)
-- [Project scope at the December revision](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
-- [Checks reported on 30 December 2026](https://github.com/integral-830/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
+- [Project scope at the December revision](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/README.md)
+- [Checks reported on 30 December 2026](https://github.com/tynbasedb/tynbase/blob/c83987647a58e3911f46426564816456996f5d1d/docs/results.md)
 - [PostgreSQL conditional expressions](https://www.postgresql.org/docs/18/functions-conditional.html)
